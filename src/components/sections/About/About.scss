@@ -1,0 +1,258 @@
+.about-section {
+  padding: 120px 0;
+  background: #f8f7f3;
+}
+
+.about-container {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+/* IMAGE */
+
+.about-image-wrapper {
+  position: relative;
+}
+
+.about-image {
+  width: 100%;
+  max-width: 470px;
+  height: 590px;
+  overflow: hidden;
+  background: #e8e5de;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* EXPERIENCE BADGE */
+
+.experience-badge {
+  position: absolute;
+  right: -35px;
+  bottom: 35px;
+
+  width: 145px;
+  height: 145px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #b18a52;
+  color: #fff;
+
+  text-align: center;
+}
+
+.experience-number {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.experience-text {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+/* CONTENT */
+
+.about-content {
+  max-width: 620px;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  color: #b18a52;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.about-content h2 {
+  margin: 0 0 24px;
+
+  color: #172b49;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4vw, 58px);
+  line-height: 1.08;
+  font-weight: 500;
+}
+
+.about-content h2 span {
+  display: block;
+  color: #b18a52;
+}
+
+.about-content > p {
+  color: #60656d;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-intro {
+  font-size: 18px !important;
+  color: #343b45 !important;
+  margin-bottom: 12px;
+}
+
+/* HIGHLIGHTS */
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 35px;
+
+  margin: 32px 0;
+}
+
+.highlight-item {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.highlight-icon {
+  flex-shrink: 0;
+
+  width: 27px;
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #b18a52;
+  border-radius: 50%;
+
+  color: #b18a52;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.highlight-item h3 {
+  margin: 0 0 4px;
+
+  color: #172b49;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.highlight-item p {
+  margin: 0;
+
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* BUTTON */
+
+.about-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 14px 24px;
+
+  background: #172b49;
+  color: #fff;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.about-button span {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.about-button:hover {
+  background: #b18a52;
+}
+
+.about-button:hover span {
+  transform: translateX(5px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 90px 0;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .about-image {
+    max-width: 100%;
+    margin: 0 auto;
+    height: 100%;
+  }
+  .experience-badge{
+    display: none;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 25px 0;
+  }
+
+  .about-container {
+    width: 88%;
+  }
+
+  .experience-badge {
+    right: -10px;
+    bottom: 20px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .experience-number {
+    font-size: 34px;
+  }
+
+  .about-content h2 {
+    font-size: 38px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

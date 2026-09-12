@@ -1,0 +1,161 @@
+import {
+  ArrowUpRight,
+  Phone,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { navigateToSection, navItems } from "../../../lib/navigation";
+import { getContactInformation } from "../../../services/supabase/contactInfo";
+
+import "./Footer.scss";
+
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+  const [contact, setContact] = useState({ phone: "", phone_2: "", email: "", address: "" });
+
+  useEffect(() => {
+    let mounted = true;
+    getContactInformation().then(({ data }) => mounted && data && setContact(data));
+    return () => { mounted = false; };
+  }, []);
+
+  const handleNavigation = (event, href) => {
+    navigateToSection(event, href);
+  };
+
+  return (
+    <footer className="footer">
+
+      <div className="footer-container">
+
+        {/* Top */}
+        <div className="footer-top">
+
+          {/* Brand */}
+          <div className="footer-brand">
+
+            <a
+              href="#home"
+              className="footer-logo"
+              onClick={(event) => handleNavigation(event, "#home")}
+            >
+              <span className="footer-logo__mark">RD</span>
+
+              <span className="footer-logo__text">
+                <strong>Raj Dobariya</strong>
+                <small>Tax & Compliance Consultant</small>
+              </span>
+            </a>
+
+            <p>
+              Professional assistance for Income Tax, GST, business
+              documentation, registrations, and compliance requirements.
+            </p>
+
+            <a
+              href="#contact"
+              className="footer-cta"
+              onClick={(event) => handleNavigation(event, "#contact")}
+            >
+              Book a Consultation
+              <ArrowUpRight size={16} />
+            </a>
+
+          </div>
+
+          {/* Quick Links */}
+          <div className="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <nav>
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(event) => handleNavigation(event, item.href)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+          </div>
+
+          {/* Services */}
+          <div className="footer-column">
+
+            <h3>Services</h3>
+
+            <nav>
+              {navItems
+                .filter((item) => item.href === "#practice-areas")
+                .flatMap((item) => [
+                  "Income Tax Services",
+                  "GST Services",
+                  "Tax Planning & Advisory",
+                  "Business Registration",
+                  "Compliance & Returns",
+                  "Documentation Services",
+                ].map((label) => (
+                  <a
+                    key={label}
+                    href={item.href}
+                    onClick={(event) => handleNavigation(event, item.href)}
+                  >
+                    {label}
+                  </a>
+                )))}
+            </nav>
+
+          </div>
+
+          {/* Contact */}
+          <div className="footer-column footer-contact">
+
+            <h3>Contact</h3>
+
+            <div className="footer-contact__item">
+              <Phone size={17} strokeWidth={1.5} />
+
+              {contact.phone ? <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a> : <span>Contact information unavailable</span>}
+            </div>
+
+            {contact.phone_2 && <div className="footer-contact__item">
+              <Phone size={17} strokeWidth={1.5} />
+              <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>{contact.phone_2}</a>
+            </div>}
+
+            <div className="footer-contact__item">
+              <Mail size={17} strokeWidth={1.5} />
+
+              {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span>Contact information unavailable</span>}
+            </div>
+
+            <div className="footer-contact__item">
+              <MapPin size={17} strokeWidth={1.5} />
+
+              {contact.address ? <a href={contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`} target="_blank" rel="noreferrer">{contact.address}</a> : <span>Contact information unavailable</span>}
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Bottom */}
+        <div className="footer-bottom">
+
+          <p>
+            © {currentYear} Raj Dobariya. All Rights Reserved.
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+  );
+};
+
+export default Footer;

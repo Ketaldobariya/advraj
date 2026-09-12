@@ -1,0 +1,40 @@
+@use "./variables" as *;
+
+@mixin container {
+  width: min(100% - 40px, $container-width);
+  margin-inline: auto;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin transition {
+  transition: all $transition-normal;
+}
+
+@mixin gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 26px;
+
+  background: $color-gold;
+  color: $color-primary;
+
+  border: 1px solid $color-gold;
+  border-radius: $radius-sm;
+
+  font-weight: 600;
+
+  @include transition;
+
+  &:hover {
+    background: $color-gold-light;
+    border-color: $color-gold-light;
+  }
+}
