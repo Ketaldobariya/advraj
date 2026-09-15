@@ -47,8 +47,8 @@ const Contact = () => {
   };
 
   const contactDetails = [
-    { icon: Phone, label: "Phone 1", value: contact.phone || "Contact information unavailable", href: contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : "" },
-    ...(contact.phone_2 ? [{ icon: Phone, label: "Phone 2", value: contact.phone_2, href: `tel:${contact.phone_2.replace(/[^\d+]/g, "")}` }] : []),
+    { icon: Phone, label: "Company number", value: contact.phone || "Contact information unavailable", href: contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : "" },
+    ...(contact.phone_2 ? [{ icon: Phone, label: "Personal number", value: contact.phone_2, href: `tel:${contact.phone_2.replace(/[^\d+]/g, "")}` }] : []),
     { icon: Mail, label: "Email Us", value: contact.email || "Contact information unavailable", href: contact.email ? `mailto:${contact.email}` : "" },
     { icon: MapPin, label: "Visit Us", value: contact.address || "Contact information unavailable", href: contact.address ? (contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`) : "" },
     { icon: Clock3, label: "Working Hours", value: contact.working_hours_schedule?.monday_saturday?.start ? `Monday - Saturday\n${formatContactTime(contact.working_hours_schedule.monday_saturday.start)} - ${formatContactTime(contact.working_hours_schedule.monday_saturday.end)}\n\nSunday\n${formatContactTime(contact.working_hours_schedule.sunday.start)} - ${formatContactTime(contact.working_hours_schedule.sunday.end)}` : contact.working_hours || "Contact information unavailable" },
