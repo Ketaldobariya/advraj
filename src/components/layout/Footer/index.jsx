@@ -3,6 +3,7 @@ import {
   Phone,
   Mail,
   MapPin,
+  ShieldUser,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navigateToSection, navItems } from "../../../lib/navigation";
@@ -19,6 +20,18 @@ const Footer = () => {
     getContactInformation().then(({ data }) => mounted && data && setContact(data));
     return () => { mounted = false; };
   }, []);
+
+  const formatPhoneNumber = (phone) => {
+    if (!phone) return "";
+
+    const digits = phone.replace(/\D/g, "");
+
+    if (digits.length === 10) {
+      return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+    }
+
+    return phone;
+  };
 
   const handleNavigation = (event, href) => {
     navigateToSection(event, href);
@@ -43,7 +56,7 @@ const Footer = () => {
               <span className="footer-logo__mark">RD</span>
 
               <span className="footer-logo__text">
-                <strong>Raj Dobariya</strong>
+                <strong>Adv Raj Dobariya</strong>
                 <small>Tax & Compliance Consultant</small>
               </span>
             </a>
@@ -118,13 +131,22 @@ const Footer = () => {
 
             <div className="footer-contact__item">
               <Phone size={17} strokeWidth={1.5} />
-
-              {contact.phone ? <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a> : <span>Contact information unavailable</span>}
+              <span className="footer-contact__label">Company:</span>
+              {contact.phone ? 
+              
+              <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
+              {formatPhoneNumber(contact.phone)}
+              </a> :
+               <span>Contact information unavailable</span>}
             </div>
 
-            {contact.phone_2 && <div className="footer-contact__item">
-              <Phone size={17} strokeWidth={1.5} />
-              <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>{contact.phone_2}</a>
+            {contact.phone_2 && 
+            <div className="footer-contact__item">
+              <ShieldUser size={17} strokeWidth={1.5} />
+               <span className="footer-contact__label">Personal:</span>
+              <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>
+              {formatPhoneNumber(contact.phone_2)}
+              </a>
             </div>}
 
             <div className="footer-contact__item">
