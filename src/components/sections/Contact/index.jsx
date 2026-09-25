@@ -55,7 +55,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="contact-section" id="contact">
+    <section className="contact-section" >
       <div className="contact-container">
 
         {/* Header */}
@@ -121,7 +121,7 @@ const Contact = () => {
           </div>
 
           {/* Right Side - Form */}
-          <div className="contact-form-wrapper">
+          <div className="contact-form-wrapper" id="contact">
 
             <div className="contact-form-header">
               <span>MAKE AN INQUIRY</span>
