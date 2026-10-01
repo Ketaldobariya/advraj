@@ -35,17 +35,17 @@ const About = () => {
                     </h2>
 
                     <p className="about-intro">
-                        I provide professional assistance in Income Tax, GST,
+                        We provide professional assistance in Income Tax, GST,
                         business documentation, and regulatory compliance, helping
                         individuals and businesses manage their financial and
                         compliance requirements with confidence.
                     </p>
 
                     <p>
-                        My approach is focused on accuracy, transparency, and timely
+                        Our approach is focused on accuracy, transparency, and timely
                         service. From tax filing and GST compliance to registrations,
-                        documentation, and related professional requirements, every
-                        service is handled with careful attention to detail.
+                        documentation, gst litigation & notice and related professional Compliance, every
+                        service is handled with professional staff careful attention to detail.
                     </p>
 
                     <div className="about-highlights">

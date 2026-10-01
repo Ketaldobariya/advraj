@@ -1,0 +1,248 @@
+.service-detail {
+  min-height: 70vh;
+  padding: 112px 0 110px;
+  background: #f8f7f3;
+}
+
+.service-detail__container {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+}
+
+.service-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #172b49;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: #b18a52;
+  }
+}
+
+.service-detail__hero {
+  max-width: 790px;
+  padding: 40px 0;
+
+  h1 {
+    margin: 0 0 20px;
+    color: #172b49;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  p {
+    max-width: 680px;
+    margin: 0;
+    color: #686866;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
+
+.service-detail__eyebrow {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: #b18a52;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+.service-detail__section-heading {
+  margin-bottom: 35px;
+
+  h2 {
+    margin: 0;
+    color: #172b49;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+}
+
+.service-detail__categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.service-category {
+  padding: 30px;
+  border: 1px solid #e2ded6;
+  background: #ffffff;
+
+  ul {
+    display: grid;
+    gap: 13px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 17px minmax(0, 1fr);
+    align-items: start;
+    gap: 11px;
+    color: #686866;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  li svg {
+    margin-top: 2px;
+    color: #b18a52;
+  }
+}
+
+.service-category__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  > span {
+    padding-top: 4px;
+    color: #b18a52;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 0;
+    color: #172b49;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+}
+
+.service-detail__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 70px;
+  padding: 42px 48px;
+  background: #172b49;
+
+  h2 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+.service-detail__contact-button {
+  display: inline-flex;
+  min-height: 50px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 22px;
+  background: #b18a52;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+
+  &:hover {
+    background: #9d7743;
+  }
+}
+
+.service-detail--not-found {
+  display: flex;
+  min-height: 65vh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: min(1180px, 90%);
+  margin: 0 auto;
+
+  h1 {
+    max-width: 700px;
+    margin: 0 0 14px;
+    color: #172b49;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0 0 28px;
+    color: #686866;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .service-detail {
+    padding: 96px 0 75px;
+  }
+
+  .service-detail__container,
+  .service-detail--not-found {
+    width: min(100% - 36px, 620px);
+  }
+
+  .service-detail__hero {
+    padding: 60px 0;
+
+    p {
+      font-size: 15px;
+    }
+  }
+
+  .service-detail__section-heading h2 {
+    font-size: 32px;
+  }
+
+  .service-detail__categories {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .service-category {
+    padding: 24px;
+  }
+
+  .service-detail__cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 30px 24px;
+
+    h2 {
+      font-size: 28px;
+    }
+  }
+
+  .service-detail__contact-button {
+    width: 100%;
+  }
+
+  .service-detail--not-found h1 {
+    font-size: 38px;
+  }
+}

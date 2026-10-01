@@ -306,7 +306,7 @@
     position: absolute;
 
     left: -35px;
-    bottom: 35px;
+    top: 60px;
 
     z-index: 4;
 
@@ -484,7 +484,8 @@
     padding: 120px 0 25px;
 
     &__container {
-      width: calc(100% - 32px);
+      width: 100%;
+      padding-inline: 20px;
 
       display: flex;
       flex-direction: column;

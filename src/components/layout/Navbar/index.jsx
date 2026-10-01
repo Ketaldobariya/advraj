@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { navigateToSection, navItems } from "../../../lib/navigation";
+import { serviceDetails } from "../../../data/serviceDetails";
 import "./Navbar.scss";
-
+import Advocate from "../../../assets/images/advocate.png"
 const Navbar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
@@ -102,22 +104,20 @@ const Navbar = () => {
     <>
       <header className={`navbar ${navbarVisible ? "" : "navbar--hidden"}`}>
         <div className="navbar__container">
-
-          {/* Logo */}
           <a
             href="#home"
             className="navbar__logo"
             onClick={(event) => handleNavigation(event, "#home")}
           >
-            <span className="navbar__logo-mark">RD</span>
-
+            <div className="logo-design">
+              <img src={Advocate} alt="logo" className="navbar__logo-mark" />
+            </div>
             <span className="navbar__logo-text">
               <strong>Adv. Raj Dobariya</strong>
               <small>ADVOCATE & LEGAL CONSULTANT</small>
             </span>
           </a>
 
-          {/* Desktop Navigation */}
           <nav className="navbar__nav">
             {navItems.map((item) => (
               <a
@@ -132,7 +132,6 @@ const Navbar = () => {
             ))}
           </nav>
 
-          {/* Desktop Button */}
           <a
             href="#contact"
             className="navbar__cta"
@@ -142,7 +141,6 @@ const Navbar = () => {
             <ArrowUpRight size={17} />
           </a>
 
-          {/* Menu */}
           <button
             className="navbar__menu-btn"
             onClick={() => setSidebarOpen(true)}
@@ -153,24 +151,17 @@ const Navbar = () => {
         </div>
       </header>
 
-      {/* Overlay */}
       <div
-        className={`sidebar-overlay ${
-          sidebarOpen ? "sidebar-overlay--active" : ""
-        }`}
+        className={`sidebar-overlay ${sidebarOpen ? "sidebar-overlay--active" : ""}`}
         onClick={closeSidebar}
       />
 
-      {/* Sliding Sidebar */}
-      <aside
-        className={`sidebar ${
-          sidebarOpen ? "sidebar--open" : ""
-        }`}
-      >
+      <aside className={`sidebar ${sidebarOpen ? "sidebar--open" : ""}`}>
         <div className="sidebar__header">
           <div className="sidebar__brand">
-            <span className="sidebar__logo">AD</span>
-
+            <div className="logo-design">
+              <img src={Advocate} alt="logo" className="navbar__logo-mark" />
+            </div>
             <div>
               <strong>Adv. Raj Dobariya</strong>
               <small>LEGAL CONSULTANT</small>
@@ -188,38 +179,20 @@ const Navbar = () => {
 
         <div className="sidebar__line" />
 
-        <nav className="sidebar__nav">
-          {navItems.map((item, index) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={`sidebar__link ${activeHref === item.href ? "active" : ""}`}
-              aria-current={activeHref === item.href ? "page" : undefined}
-              onClick={(event) => handleNavigation(event, item.href)}
+        <nav className="sidebar__nav" aria-label="Services">
+          {serviceDetails.map((service, index) => (
+            <Link
+              key={service.slug}
+              to={`/services/${service.slug}`}
+              className="sidebar__link sidebar__link--service"
+              onClick={closeSidebar}
             >
-              <span className="sidebar__number">
-                0{index + 1}
-              </span>
-
-              <span>{item.label}</span>
-
+              <span className="sidebar__number">{String(index + 1).padStart(2, "0")}</span>
+              <span>{service.title}</span>
               <ArrowUpRight size={18} />
-            </a>
+            </Link>
           ))}
         </nav>
-
-        <div className="sidebar__bottom">
-          <p>Need legal assistance?</p>
-
-          <a
-            href="#contact"
-            className="sidebar__consultation"
-            onClick={(event) => handleNavigation(event, "#contact")}
-          >
-            Book a Consultation
-            <ArrowUpRight size={18} />
-          </a>
-        </div>
       </aside>
     </>
   );

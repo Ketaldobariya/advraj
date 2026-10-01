@@ -13,6 +13,7 @@ export const navigateToSection = (event, href, onNavigate) => {
   const section = document.querySelector(href);
 
   if (!section) {
+    window.location.assign(`/${href}`);
     return;
   }
 

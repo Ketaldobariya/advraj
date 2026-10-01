@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   ReceiptText,
   FileText,
@@ -7,53 +8,18 @@ import {
   FolderCheck,
   ArrowUpRight,
 } from "lucide-react";
+import { serviceDetails } from "../../../data/serviceDetails";
 
 import "./Services.scss";
 
-const services = [
-  {
-    icon: ReceiptText,
-    number: "01",
-    title: "Income Tax Services",
-    description:
-      "Professional assistance with ITR filing, tax computation, and income tax related requirements.",
-  },
-  {
-    icon: FileText,
-    number: "02",
-    title: "GST Services",
-    description:
-      "GST registration, return filing, amendments, cancellation, and ongoing compliance support.",
-  },
-  {
-    icon: Calculator,
-    number: "03",
-    title: "Tax Planning & Advisory",
-    description:
-      "Practical tax guidance to help individuals and businesses manage their tax responsibilities effectively.",
-  },
-  {
-    icon: Building2,
-    number: "04",
-    title: "Business Registration",
-    description:
-      "Assistance with business registrations and essential documentation for starting and managing a business.",
-  },
-  {
-    icon: ClipboardCheck,
-    number: "05",
-    title: "Compliance & Returns",
-    description:
-      "Timely support for regular tax, GST, and other business compliance requirements.",
-  },
-  {
-    icon: FolderCheck,
-    number: "06",
-    title: "Documentation Services",
-    description:
-      "Professional assistance with important tax, business, and government-related documentation.",
-  },
-];
+const serviceIcons = {
+  "income-tax": ReceiptText,
+  gst: FileText,
+  "tax-planning": Calculator,
+  "business-registration": Building2,
+  compliance: ClipboardCheck,
+  revenue: FolderCheck,
+};
 
 const Services = () => {
   return (
@@ -78,15 +44,15 @@ const Services = () => {
         </div>
 
         <div className="services-grid">
-          {services.map((service) => {
-            const Icon = service.icon;
+          {serviceDetails.map((service, index) => {
+            const Icon = serviceIcons[service.slug];
 
             return (
-              <div className="service-card" key={service.number}>
+              <div className="service-card" key={service.slug}>
 
                 <div className="service-card__top">
                   <span className="service-card__number">
-                    {service.number}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <div className="service-card__icon">
@@ -99,10 +65,10 @@ const Services = () => {
 
                   <p>{service.description}</p>
 
-                  <a href="#contact" className="service-card__link">
+                  <Link to={`/services/${service.slug}`} className="service-card__link">
                     <span>Learn More</span>
                     <ArrowUpRight size={17} />
-                  </a>
+                  </Link>
                 </div>
 
               </div>

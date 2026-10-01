@@ -5,9 +5,12 @@ import {
   MapPin,
   ShieldUser,
 } from "lucide-react";
+import Advocate from "../../../assets/images/advocate.png"
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { navigateToSection, navItems } from "../../../lib/navigation";
 import { getContactInformation } from "../../../services/supabase/contactInfo";
+import { serviceDetails } from "../../../data/serviceDetails";
 
 import "./Footer.scss";
 
@@ -53,7 +56,9 @@ const Footer = () => {
               className="footer-logo"
               onClick={(event) => handleNavigation(event, "#home")}
             >
-              <span className="footer-logo__mark">RD</span>
+              <div className="logo-design">
+                <img src={Advocate} alt="logo" className="navbar__logo-mark" />
+              </div>
 
               <span className="footer-logo__text">
                 <strong>Adv Raj Dobariya</strong>
@@ -102,24 +107,11 @@ const Footer = () => {
             <h3>Services</h3>
 
             <nav>
-              {navItems
-                .filter((item) => item.href === "#practice-areas")
-                .flatMap((item) => [
-                  "Income Tax Services",
-                  "GST Services",
-                  "Tax Planning & Advisory",
-                  "Business Registration",
-                  "Compliance & Returns",
-                  "Documentation Services",
-                ].map((label) => (
-                  <a
-                    key={label}
-                    href={item.href}
-                    onClick={(event) => handleNavigation(event, item.href)}
-                  >
-                    {label}
-                  </a>
-                )))}
+              {serviceDetails.map((service) => (
+                <Link key={service.slug} to={`/services/${service.slug}`}>
+                  {service.title}
+                </Link>
+              ))}
             </nav>
 
           </div>
@@ -132,22 +124,22 @@ const Footer = () => {
             <div className="footer-contact__item">
               <Phone size={17} strokeWidth={1.5} />
               <span className="footer-contact__label">Company:</span>
-              {contact.phone ? 
-              
-              <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
-              {formatPhoneNumber(contact.phone)}
-              </a> :
-               <span>Contact information unavailable</span>}
+              {contact.phone ?
+
+                <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
+                  {formatPhoneNumber(contact.phone)}
+                </a> :
+                <span>Contact information unavailable</span>}
             </div>
 
-            {contact.phone_2 && 
-            <div className="footer-contact__item">
-              <ShieldUser size={17} strokeWidth={1.5} />
-               <span className="footer-contact__label">Personal:</span>
-              <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>
-              {formatPhoneNumber(contact.phone_2)}
-              </a>
-            </div>}
+            {contact.phone_2 &&
+              <div className="footer-contact__item">
+                <ShieldUser size={17} strokeWidth={1.5} />
+                <span className="footer-contact__label">Personal:</span>
+                <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>
+                  {formatPhoneNumber(contact.phone_2)}
+                </a>
+              </div>}
 
             <div className="footer-contact__item">
               <Mail size={17} strokeWidth={1.5} />
