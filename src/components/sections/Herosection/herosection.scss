@@ -61,6 +61,25 @@
 
     background: #b89452;
   }
+  .heroName{
+    color: #b89452;
+    font-size: 40px;
+    line-height: 50px;
+    span{
+      color: #172B49;
+      display: block;
+      font-size: 35px;
+    }
+  }
+  @media (max-width:768px) {
+    .heroName{
+      font-size: 35px;
+    line-height: 45px;
+    span{
+      font-size: 30px;
+    }
+    }
+  }
 
   // =====================================
   // TITLE

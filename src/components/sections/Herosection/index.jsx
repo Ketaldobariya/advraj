@@ -43,8 +43,8 @@ const Hero = () => {
             <span>TAX CLARITY. PROFESSIONAL GUIDANCE.</span>
           </div>
 
-          <h1 className="hero__title">
-            Adv. Raj H. Dobariya
+          <h1 className="heroName">
+            Adv. Raj Dobariya
             <span>Tax Advocate</span>
           </h1>
 
