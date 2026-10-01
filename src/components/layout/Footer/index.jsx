@@ -4,6 +4,7 @@ import {
   Mail,
   MapPin,
   ShieldUser,
+  AtSign,
 } from "lucide-react";
 import Advocate from "../../../assets/images/advocate.png"
 import { useEffect, useState } from "react";
@@ -151,6 +152,12 @@ const Footer = () => {
               <MapPin size={17} strokeWidth={1.5} />
 
               {contact.address ? <a href={contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`} target="_blank" rel="noreferrer">{contact.address}</a> : <span>Contact information unavailable</span>}
+            </div>
+            <div className="footer-contact__item">
+              <AtSign size={17} strokeWidth={1.5}  />
+              <a href="https://www.instagram.com/taxationwithub/" target="_blank" rel="noreferrer">
+                Follow On Instagram
+              </a>
             </div>
 
           </div>
