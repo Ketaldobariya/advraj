@@ -80,10 +80,10 @@ const WhyChooseUs = () => {
 
                   <p>{benefit.description}</p>
 
-                  <a href="#contact">
+                  {/* <a href="#contact">
                     Get Professional Assistance
                     <ArrowUpRight size={16} />
-                  </a>
+                  </a> */}
                 </div>
               </div>
             );

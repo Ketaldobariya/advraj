@@ -1,8 +1,36 @@
-import { ArrowUpRight, FileCheck2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { getContactInformation } from "../../../services/supabase/contactInfo";
 import "./herosection.scss";
 import HeroImage from "../../../assets/images/hero.png";
 
 const Hero = () => {
+  const [whatsAppPhone, setWhatsAppPhone] = useState("");
+
+  useEffect(() => {
+    let mounted = true;
+
+    getContactInformation().then(({ data, error }) => {
+      if (error) {
+        console.error("Failed to load contact information:", error);
+        return;
+      }
+
+      if (mounted) setWhatsAppPhone(data?.phone || data?.phone_2 || "");
+    });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const phoneDigits = whatsAppPhone.replace(/\D/g, "");
+  const whatsAppNumber = phoneDigits
+    ? phoneDigits.startsWith("91")
+      ? phoneDigits
+      : `91${phoneDigits}`
+    : "";
+
   return (
     <section className="hero" id="home">
       <div className="hero__container">
@@ -12,41 +40,41 @@ const Hero = () => {
 
           <div className="hero__eyebrow">
             <span className="hero__eyebrow-line"></span>
-            <span>INCOME TAX • GST • COMPLIANCE</span>
+            <span>TAX CLARITY. PROFESSIONAL GUIDANCE.</span>
           </div>
 
           <h1 className="hero__title">
-            Reliable Tax &
-            <span>Compliance Guidance.</span>
+            Adv. Raj H. Dobariya
+            <span>Tax Advocate</span>
           </h1>
 
+          <p className="hero__services">
+            <span>Income Tax</span>
+            <span>GST</span>
+            <span>TDS</span>
+            <span>Compliance</span>
+          </p>
+
           <p className="hero__description">
-            Professional assistance for Income Tax, GST, business
-            documentation, registrations, and compliance with a clear,
-            practical, and client-focused approach.
+            Practical tax and compliance solutions for individuals and
+            businesses.
           </p>
 
           <div className="hero__actions">
-            <a href="#contact" className="hero__primary-btn">
-              <span>Book a Consultation</span>
-              <ArrowUpRight size={18} />
+            <a
+              href={whatsAppNumber ? `https://wa.me/${whatsAppNumber}` : "#contact"}
+              className="hero__primary-btn"
+              target={whatsAppNumber ? "_blank" : undefined}
+              rel={whatsAppNumber ? "noopener noreferrer" : undefined}
+            >
+              <MessageCircle size={17} />
+              <span>{whatsAppNumber ? "WhatsApp Me" : "Contact Me"}</span>
             </a>
 
-            <a href="#practice-areas" className="hero__secondary-btn">
-              Explore Services
-              <ArrowUpRight size={17} />
+            <a href="#contact" className="hero__secondary-btn">
+              Book Consultation
+              <ArrowRight size={17} />
             </a>
-          </div>
-
-          <div className="hero__trust">
-            <div className="hero__trust-icon">
-              <FileCheck2 size={18} />
-            </div>
-
-            <div>
-              <strong>Professional & Trusted Service</strong>
-              <span>Focused on your tax & compliance needs</span>
-            </div>
           </div>
 
         </div>

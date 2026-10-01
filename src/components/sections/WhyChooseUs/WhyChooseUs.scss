@@ -209,10 +209,14 @@
   }
 
   .why-card {
-    min-height: 330px;
+    min-height: 150px;
     border-right: none;
     border-bottom: 1px solid #d9d5cd;
     padding: 28px;
+    .why-card__icon{
+      height: 40px;
+      width: 40px;
+    }
   }
 
   .why-card:last-child {

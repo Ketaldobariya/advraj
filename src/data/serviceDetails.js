@@ -31,7 +31,7 @@ export const serviceDetails = [
     title: "Tax Planning & Advisory",
     description: "Personalized guidance to plan tax obligations, understand available benefits, and make informed financial decisions.",
     categories: [
-      { title: "Tax Planning", services: ["Individual Tax Planning", "Business Tax Planning", "Annual Tax Planning", "Tax Saving Planning"] },
+      { title: "Tax Planning", services: ["Individual Tax Planning", "Business Tax Planning", "Annual Tax Planning"] },
       { title: "Tax Saving", services: ["Tax Saving Advisory", "Deduction Planning", "Investment-based Tax Planning", "Tax Benefit Guidance"] },
       { title: "Tax Advisory", services: ["Income Tax Advisory", "GST Advisory", "Business Tax Advisory", "Tax Structure Advisory"] },
       { title: "Financial & Tax Consultation", services: ["Tax Calculation", "Tax Liability Planning", "Tax Compliance Advisory", "Tax Optimization Guidance"] },
@@ -50,7 +50,7 @@ export const serviceDetails = [
   },
   {
     slug: "compliance",
-    title: "Compliance & Returns",
+    title: "Litigation & Compliance",
     description: "Ongoing support for tax returns, GST requirements, and recurring business compliance documentation.",
     categories: [
       { title: "Income Tax Compliance", services: ["Income Tax Return Filing", "Revised Return", "Tax Compliance", "Tax Documentation"] },
@@ -65,8 +65,8 @@ export const serviceDetails = [
     description: "Assistance with revenue, land, and property records, applications, and related government documentation.",
     categories: [
       { title: "Revenue Related Services", services: ["Revenue Document Assistance", "Land Record Related Assistance", "Property Document Assistance", "Revenue Application Assistance"] },
-      { title: "Property Related", services: ["Property Documentation", "Property Record Assistance", "Ownership Document Assistance", "Property-related Application Assistance"] },
-      { title: "Government Documentation", services: ["Government Application Assistance", "Revenue Office Documentation", "Document Verification Assistance", "Application Preparation"] },
+      { title: "Property Related", services: ["Power Of Attorney ", "Sale Deed ", "Mortgage Deed", "Partnership Deed","Leave & License Aggrement","Transfer Of Lease","Gift Deed"] },
+      { title: "Government Documentation", services: ["Award", "Marriage Registration ", "Trust Declaration", "Trust Revocation","Bond","Divorce","Settlement - Revocation other case"] },
     ],
   },
 ];
