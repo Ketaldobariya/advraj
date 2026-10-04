@@ -1,8 +1,14 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Bell, LayoutDashboard, LogOut, Menu, Settings, Users, X, MapPin } from "lucide-react";
-import { signOutAdmin } from "../../../services/supabase/auth";
-import { listInquiries, subscribeToNewInquiries } from "../../../services/supabase/inquiries";
+import { Bell, LayoutDashboard, LogOut, Menu, Settings, Users, X, MapPin, CheckCheck } from "lucide-react";
+import { getSession, signOutAdmin } from "../../../services/supabase/auth";
+import {
+  getAdminNotification,
+  listAdminNotifications,
+  markAllNotificationsAsRead,
+  markNotificationAsRead,
+  subscribeToAdminNotifications,
+} from "../../../services/supabase/notifications";
 import "./AdminLayout.scss";
 import "../../../pages/admin/admin.scss";
 
@@ -18,23 +24,91 @@ const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notificationState, setNotificationState] = useState({ loading: true, error: "" });
+  const [adminUserId, setAdminUserId] = useState(null);
 
   useEffect(() => {
     let mounted = true;
+    let unsubscribe;
 
-    listInquiries().then(({ data }) => {
-      if (mounted) setNotifications((data || []).filter((inquiry) => inquiry.status === "new").slice(0, 10));
-    });
+    const mergeNotifications = (rows) => {
+      setNotifications((current) => {
+        const byId = new Map(current.map((notification) => [notification.id, notification]));
+        rows.forEach((notification) => byId.set(notification.id, { ...byId.get(notification.id), ...notification }));
+        return [...byId.values()].sort((first, second) => new Date(second.created_at) - new Date(first.created_at));
+      });
+    };
 
-    const unsubscribe = subscribeToNewInquiries(({ new: inquiry }) => {
-      if (mounted) setNotifications((current) => [inquiry, ...current].slice(0, 10));
-    });
+    const loadNotifications = async (userId) => {
+      const { data, error } = await listAdminNotifications(userId);
+      if (!mounted) return;
+      if (error) setNotificationState({ loading: false, error: error.message });
+      else {
+        mergeNotifications(data || []);
+        setNotificationState({ loading: false, error: "" });
+      }
+    };
+
+    const initialize = async () => {
+      const { data, error } = await getSession();
+      if (!mounted) return;
+      const userId = data?.session?.user?.id;
+      if (error || !userId) {
+        setNotificationState({ loading: false, error: error?.message || "Unable to identify the signed-in admin." });
+        return;
+      }
+      setAdminUserId(userId);
+      unsubscribe = subscribeToAdminNotifications(userId, async ({ eventType, new: notification, old }) => {
+        if (!mounted) return;
+        if (eventType === "DELETE") {
+          setNotifications((current) => current.filter((item) => item.id !== old.id));
+          return;
+        }
+        if (eventType === "INSERT" && notification?.id) {
+          const { data: hydrated, error: notificationError } = await getAdminNotification(userId, notification.id);
+          if (!mounted) return;
+          if (notificationError) setNotificationState((current) => ({ ...current, error: notificationError.message }));
+          else mergeNotifications([hydrated]);
+        } else if (notification?.id) mergeNotifications([notification]);
+      }, () => loadNotifications(userId), (realtimeError) => {
+        if (mounted) setNotificationState((current) => ({ ...current, error: realtimeError.message }));
+      });
+      await loadNotifications(userId);
+    };
+
+    initialize();
 
     return () => {
       mounted = false;
       unsubscribe?.();
     };
   }, []);
+
+  const unreadCount = notifications.filter((notification) => !notification.is_read).length;
+
+  const openNotification = async (event, notification) => {
+    event.preventDefault();
+    const { error } = await markNotificationAsRead(notification.id);
+    if (error) {
+      setNotificationState((current) => ({ ...current, error: error.message }));
+      return;
+    }
+    setNotifications((current) => current.map((item) => item.id === notification.id ? { ...item, is_read: true } : item));
+    setNotificationState((current) => ({ ...current, error: "" }));
+    setNotificationsOpen(false);
+    navigate(`/admin/inquiries?inquiry=${encodeURIComponent(notification.inquiry_id)}`);
+  };
+
+  const markAllRead = async () => {
+    if (!adminUserId || unreadCount === 0) return;
+    const { error } = await markAllNotificationsAsRead(adminUserId);
+    if (error) {
+      setNotificationState((current) => ({ ...current, error: error.message }));
+      return;
+    }
+    setNotifications((current) => current.map((notification) => ({ ...notification, is_read: true })));
+    setNotificationState((current) => ({ ...current, error: "" }));
+  };
 
   const logout = async () => {
     await signOutAdmin();
@@ -80,11 +154,27 @@ const AdminLayout = () => {
             <h1>Professional workspace</h1>
           </div>
           <div className="admin-header__actions">
-            <button type="button" className="admin-header__notifications" onClick={() => setNotificationsOpen((open) => !open)} aria-label={`${notifications.length} new inquiries`}>
+            <button type="button" className="admin-header__notifications" onClick={() => setNotificationsOpen((open) => !open)} aria-label={`${unreadCount} unread notifications`} aria-expanded={notificationsOpen}>
               <Bell size={20} />
-              {notifications.length > 0 && <span>{notifications.length}</span>}
+              {unreadCount > 0 && <span>{unreadCount > 99 ? "99+" : unreadCount}</span>}
             </button>
-            {notificationsOpen && <div className="admin-notification-panel"><strong>New inquiries</strong>{notifications.length === 0 ? <p className="admin-muted">No new inquiries.</p> : notifications.slice(0, 5).map((inquiry) => <NavLink key={inquiry.id} to="/admin/inquiries" onClick={() => setNotificationsOpen(false)}><b>{inquiry.name}</b> submitted a {inquiry.service} inquiry.<small>{new Date(inquiry.created_at).toLocaleString()}</small></NavLink>)}</div>}
+            {notificationsOpen && <section className="admin-notification-panel" aria-label="Notifications">
+              <div className="admin-notification-panel__header">
+                <strong>Notifications</strong>
+                <button type="button" onClick={markAllRead} disabled={unreadCount === 0}><CheckCheck size={14} />Mark all as read</button>
+              </div>
+              {notificationState.error && <p className="admin-error">{notificationState.error}</p>}
+              {notificationState.loading ? <p className="admin-muted">Loading notifications...</p> : notifications.length === 0 ? <p className="admin-muted">No notifications yet.</p> : <div className="admin-notification-panel__list">
+                {notifications.map((notification) => <NavLink className={notification.is_read ? "is-read" : "is-unread"} key={notification.id} to={`/admin/inquiries?inquiry=${encodeURIComponent(notification.inquiry_id)}`} onClick={(event) => openNotification(event, notification)}>
+                  <span className="admin-notification-panel__title">{notification.title}<small>{notification.is_read ? "Read" : "Unread"}</small></span>
+                  <b>{notification.inquiry?.name || "New contact"}</b>
+                  {notification.inquiry?.email && <span>{notification.inquiry.email}</span>}
+                  {notification.inquiry?.service && <span>Inquiry about {notification.inquiry.service}</span>}
+                  <q>{notification.message}</q>
+                  <time dateTime={notification.created_at}>{new Date(notification.created_at).toLocaleString()}</time>
+                </NavLink>)}
+              </div>}
+            </section>}
             <button type="button" className="admin-header__logout" onClick={logout} aria-label="Log out">
               <LogOut size={18} />
             </button>

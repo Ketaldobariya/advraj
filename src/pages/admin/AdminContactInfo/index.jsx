@@ -44,8 +44,13 @@ const AdminContactInfo = () => {
     event.preventDefault();
     const scheduleError = validateSchedule("Monday - Saturday", form.working_hours_schedule.monday_saturday)
       || validateSchedule("Sunday", form.working_hours_schedule.sunday);
-    if (!form.phone.trim() || !form.email.trim() || !form.inquiry_email.trim() || !form.address.trim()) {
-      setState({ ...state, error: "Phone 1, email, inquiry email, and address are required.", success: "" });
+    if (!form.phone.trim() || !form.email.trim() || !form.address.trim()) {
+      setState({ ...state, error: "Phone 1, email, and address are required.", success: "" });
+      return;
+    }
+    const inquiryEmail = form.inquiry_email.trim();
+    if (inquiryEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiryEmail)) {
+      setState({ ...state, error: "Please enter a valid inquiry email address.", success: "" });
       return;
     }
     if (scheduleError) {
@@ -54,7 +59,7 @@ const AdminContactInfo = () => {
     }
 
     setState({ loading: false, saving: true, error: "", success: "" });
-    const { data, error } = await saveContactInformation(form);
+    const { data, error } = await saveContactInformation({ ...form, inquiry_email: inquiryEmail });
     setState({ loading: false, saving: false, error: error?.message || "", success: error ? "" : "Contact information saved." });
     if (data) setForm({ ...emptyContact, ...data });
   };
@@ -74,7 +79,7 @@ const AdminContactInfo = () => {
           </div>
           <div className="admin-form__row">
             <label>Public email address<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>
-            <label>Inquiry email recipient<input required type="email" value={form.inquiry_email} onChange={(event) => setForm({ ...form, inquiry_email: event.target.value })} /></label>
+            <label>Inquiry email recipient <span className="admin-form__hint">(optional; notifications are paused when blank)</span><input type="email" value={form.inquiry_email} onChange={(event) => setForm({ ...form, inquiry_email: event.target.value })} /></label>
           </div>
           <label>Office address<textarea required value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} /></label>
           <label>Google Maps URL<input type="url" value={form.map_url} onChange={(event) => setForm({ ...form, map_url: event.target.value })} /></label>

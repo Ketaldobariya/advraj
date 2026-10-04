@@ -2,15 +2,44 @@ import { supabase } from "../../lib/supabase";
 
 const unavailable = () => ({ data: null, error: new Error("Supabase is not configured.") });
 
-export const createInquiry = (inquiry) => {
-  if (!supabase) return Promise.resolve(unavailable());
-  const id = crypto.randomUUID();
-  return supabase.from("inquiries").insert({ ...inquiry, id }).then(async (result) => {
-    if (!result.error) {
-      await supabase.functions.invoke("notify-new-inquiry", { body: { inquiryId: id } });
+const getNotificationInvokeError = async (error) => {
+  const response = error?.context;
+  if (response && typeof response.clone === "function") {
+    let message;
+    try {
+      const payload = await response.clone().json();
+      message = payload?.error || payload?.message || "";
+    } catch {
+      try {
+        message = await response.clone().text();
+      } catch {
+        return new Error(`Notification function failed (HTTP ${response.status}).`);
+      }
     }
-    return { data: result.error ? null : { id }, error: result.error };
-  });
+    return new Error(message || `Notification function failed (HTTP ${response.status}).`);
+  }
+  return error instanceof Error ? error : new Error(String(error));
+};
+
+export const createInquiry = async (inquiry) => {
+  if (!supabase) return { ...unavailable(), notificationError: null };
+  const id = crypto.randomUUID();
+  const { error } = await supabase.from("inquiries").insert({ ...inquiry, id });
+  if (error) return { data: null, error, notificationError: null };
+
+  let notificationError = null;
+  try {
+    const { data, error: invokeError } = await supabase.functions.invoke("notify-new-inquiry", { body: { inquiryId: id } });
+    if (invokeError) {
+      notificationError = await getNotificationInvokeError(invokeError);
+      console.error("Inquiry notification function invocation failed.", { inquiryId: id, message: notificationError.message });
+    }
+    else if (!data?.sent) notificationError = new Error(data?.message || "The notification email was not sent.");
+  } catch (invokeError) {
+    notificationError = invokeError instanceof Error ? invokeError : new Error(String(invokeError));
+  }
+
+  return { data: { id }, error: null, notificationError };
 };
 
 export const listInquiries = async () => {

@@ -41,9 +41,17 @@ const Contact = () => {
     const validationError = validate();
     if (validationError) return setState({ loading: false, sending: false, error: validationError, success: "" });
     setState({ loading: false, sending: true, error: "", success: "" });
-    const { error } = await createInquiry({ ...form, service: serviceLabels[form.service] || form.service });
+    const { error, notificationError } = await createInquiry({ ...form, service: serviceLabels[form.service] || form.service });
     if (error) setState({ loading: false, sending: false, error: error.message, success: "" });
-    else { setForm({ name: "", phone: "", email: "", service: "", message: "" }); setState({ loading: false, sending: false, error: "", success: "Thank you. Your inquiry has been submitted successfully. We will get back to you shortly." }); }
+    else {
+      setForm({ name: "", phone: "", email: "", service: "", message: "" });
+      setState({
+        loading: false,
+        sending: false,
+        error: notificationError ? `Your inquiry was saved, but the notification email was not sent. ${notificationError.message}` : "",
+        success: "Thank you. Your inquiry has been submitted successfully. We will get back to you shortly.",
+      });
+    }
   };
 
   const contactDetails = [

@@ -63,7 +63,7 @@ const Footer = () => {
 
               <span className="footer-logo__text">
                 <strong>Adv Raj Dobariya</strong>
-                <small>Tax & Compliance Consultant</small>
+                <small>TAX ADVOCATE</small>
               </span>
             </a>
 
@@ -168,7 +168,7 @@ const Footer = () => {
         <div className="footer-bottom">
 
           <p>
-            © {currentYear} Raj Dobariya. All Rights Reserved.
+            © {currentYear} Adv Raj Dobariya. All Rights Reserved.
           </p>
 
         </div>

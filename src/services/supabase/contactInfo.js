@@ -12,7 +12,7 @@ export const normalizeContactInformation = (contact = {}) => ({
   phone: contact.phone || "",
   phone_2: contact.phone_2 || "",
   email: contact.email || "",
-  inquiry_email: contact.inquiry_email || contact.email || "",
+  inquiry_email: contact.inquiry_email || "",
   address: contact.address || "",
   working_hours: contact.working_hours || "",
   map_url: contact.map_url || "",

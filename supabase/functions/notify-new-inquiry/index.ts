@@ -17,9 +17,20 @@ const messageToHtml = (value: unknown) => escapeHtml(value).replace(/\r?\n/g, "<
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  let inquiryId = "unknown";
+  let recipientEmail: string | undefined;
+  let senderEmail: string | undefined;
+
   try {
-    const { inquiryId } = await request.json();
-    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SERVICE_ROLE_KEY")!);
+    const payload = await request.json();
+    inquiryId = payload?.inquiryId;
+    if (typeof inquiryId !== "string" || !inquiryId) throw new Error("A valid inquiry ID is required.");
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SERVICE_ROLE_KEY");
+    if (!supabaseUrl || !serviceRoleKey) throw new Error("Supabase Edge Function secrets are not configured.");
+
+    const supabase = createClient(supabaseUrl, serviceRoleKey);
     const { data: inquiry, error } = await supabase.from("inquiries").select("*").eq("id", inquiryId).single();
     if (error) throw error;
 
@@ -30,10 +41,32 @@ Deno.serve(async (request) => {
       .maybeSingle();
     if (contactError) throw contactError;
 
-    const adminEmail = contactInformation?.inquiry_email || contactInformation?.email;
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    const fromEmail = Deno.env.get("EMAIL_FROM");
-    if (!adminEmail || !resendApiKey || !fromEmail) throw new Error("Email function secrets are not configured.");
+    recipientEmail = contactInformation?.inquiry_email?.trim();
+    if (!recipientEmail) {
+      console.error("Inquiry notification has no configured recipient.", { inquiryId });
+      return new Response(JSON.stringify({
+        sent: false,
+        message: "Inquiry email recipient is not configured. The inquiry was saved, but no notification email was sent.",
+      }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
+      console.error("Inquiry notification recipient is invalid.", { inquiryId, recipient: recipientEmail });
+      return new Response(JSON.stringify({
+        sent: false,
+        message: "The configured inquiry email recipient is invalid. The inquiry was saved, but no notification email was sent.",
+      }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    const brevoApiKey = Deno.env.get("BREVO_API_KEY");
+    if (!brevoApiKey) throw new Error("BREVO_API_KEY Edge Function secret is not configured.");
+    senderEmail = Deno.env.get("EMAIL_FROM")?.trim();
+    if (!senderEmail) throw new Error("EMAIL_FROM Edge Function secret is not configured.");
+
+    console.info("Sending inquiry notification with Brevo.", {
+      inquiryId,
+      recipient: recipientEmail,
+      sender: senderEmail,
+    });
 
     const name = escapeHtml(inquiry.name);
     const phone = escapeHtml(inquiry.phone);
@@ -64,8 +97,8 @@ Deno.serve(async (request) => {
             <tr>
               <td style="padding:30px 36px;background:#172b49;border-bottom:3px solid #b18a52;">
                 <div style="display:inline-block;width:42px;height:42px;border:1px solid #b18a52;color:#d9b875;font-family:Georgia,serif;font-size:16px;font-weight:bold;line-height:42px;text-align:center;">RD</div>
-                <div style="margin-top:16px;color:#ffffff;font-family:Georgia,serif;font-size:24px;line-height:1.2;">Raj Dobariya</div>
-                <div style="margin-top:5px;color:#d9b875;font-size:11px;letter-spacing:2px;text-transform:uppercase;">Tax &amp; Compliance Consultant</div>
+                <div style="margin-top:16px;color:#ffffff;font-family:Georgia,serif;font-size:24px;line-height:1.2;">Adv Raj Dobariya</div>
+                <div style="margin-top:5px;color:#d9b875;font-size:11px;letter-spacing:2px;text-transform:uppercase;">Tax Advocate</div>
               </td>
             </tr>
             <tr>
@@ -99,8 +132,8 @@ Deno.serve(async (request) => {
             </tr>
             <tr>
               <td style="padding:24px 36px;background:#172b49;text-align:center;">
-                <div style="color:#ffffff;font-family:Georgia,serif;font-size:17px;">Raj Dobariya</div>
-                <div style="margin-top:5px;color:#d9b875;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;">Tax &amp; Compliance Consultant</div>
+                <div style="color:#ffffff;font-family:Georgia,serif;font-size:17px;">Adv Raj Dobariya</div>
+                <div style="margin-top:5px;color:#d9b875;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;">Tax Advocate</div>
                 <div style="margin-top:14px;color:#aeb8c4;font-size:11px;line-height:1.5;">This notification was generated from your website inquiry form.</div>
               </td>
             </tr>
@@ -112,22 +145,52 @@ Deno.serve(async (request) => {
 </html>`;
     const plainTextFallback = `New Website Inquiry - ${inquiry.service}\n\nNew consultation request received from the website.\n\nName: ${inquiry.name}\nPhone: ${inquiry.phone}\nEmail: ${inquiry.email}\nService: ${inquiry.service}\nSubmitted At: ${inquiry.created_at}\n\nMessage:\n${inquiry.message}\n\nReply to Client: mailto:${inquiry.email}?subject=${replySubject}`;
 
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
-      headers: { Authorization: `Bearer ${resendApiKey}`, "Content-Type": "application/json" },
+      headers: { "api-key": brevoApiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: fromEmail,
-        to: [adminEmail],
-        reply_to: inquiry.email,
+        sender: { email: senderEmail },
+        to: [{ email: recipientEmail }],
+        replyTo: { email: inquiry.email },
         subject,
-        html: htmlBody,
-        text: plainTextFallback,
+        htmlContent: htmlBody,
+        textContent: plainTextFallback,
       }),
     });
-    if (!response.ok) throw new Error(await response.text());
+    if (!response.ok) {
+      const responseBody = await response.text();
+      let providerMessage = responseBody;
+      try {
+        const providerError = JSON.parse(responseBody);
+        providerMessage = providerError.message || providerError.code || responseBody;
+      } catch {
+        providerMessage = responseBody;
+      }
+      console.error("Brevo rejected the inquiry notification.", {
+        inquiryId,
+        recipient: recipientEmail,
+        sender: senderEmail,
+        status: response.status,
+        responseBody,
+      });
+      throw new Error(`Brevo rejected the notification (HTTP ${response.status}): ${providerMessage || "No error details returned."}`);
+    }
 
+    console.info("Brevo accepted the inquiry notification.", {
+      inquiryId,
+      recipient: recipientEmail,
+      sender: senderEmail,
+      status: response.status,
+    });
     return new Response(JSON.stringify({ sent: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const message = error instanceof Error ? error.message : "Unknown notification error.";
+    console.error("Inquiry notification function failed.", {
+      inquiryId,
+      recipient: recipientEmail || null,
+      sender: senderEmail || null,
+      message,
+    });
+    return new Response(JSON.stringify({ error: message }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
 });

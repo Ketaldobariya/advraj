@@ -114,7 +114,7 @@ const Navbar = () => {
             </div>
             <span className="navbar__logo-text">
               <strong>Adv. Raj Dobariya</strong>
-              <small>ADVOCATE & LEGAL CONSULTANT</small>
+              <small>TAX ADVOCATE</small>
             </span>
           </a>
 
@@ -164,7 +164,7 @@ const Navbar = () => {
             </div>
             <div>
               <strong>Adv. Raj Dobariya</strong>
-              <small>LEGAL CONSULTANT</small>
+              <small>TAX ADVOCATE</small>
             </div>
           </div>
 
