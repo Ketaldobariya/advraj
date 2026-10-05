@@ -5,7 +5,7 @@ import { formatContactTime, getContactInformation } from "../../../services/supa
 import { useLanguage } from "../../../lib/language";
 import "./Contact.scss";
 
-const emptyContact = { phone: "", phone_2: "", email: "", address: "", working_hours: "", working_hours_schedule: null, map_url: "" };
+const emptyContact = { phone: "", email: "", address: "", working_hours: "", working_hours_schedule: null, map_url: "" };
 
 const serviceLabels = {
   "income-tax": "Income Tax",
@@ -58,7 +58,6 @@ const Contact = () => {
 
   const contactDetails = [
     { icon: Phone, label: "Company number", value: contact.phone ? `+91 ${contact.phone}` : t("Contact information unavailable"), href: contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : "" },
-    ...(contact.phone_2 ? [{ icon: Phone, label: "Personal number", value: `+91 ${contact.phone_2}`, href: `tel:${contact.phone_2.replace(/[^\d+]/g, "")}` }] : []),
     { icon: Mail, label: "Email Us", value: contact.email || t("Contact information unavailable"), href: contact.email ? `mailto:${contact.email}` : "" },
     { icon: MapPin, label: "Visit Us", value: contact.address || t("Contact information unavailable"), href: contact.address ? (contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`) : "" },
     { icon: Clock3, label: "Working Hours", value: contact.working_hours_schedule?.monday_saturday?.start ? `${t("Monday - Saturday")}\n${formatContactTime(contact.working_hours_schedule.monday_saturday.start)} - ${formatContactTime(contact.working_hours_schedule.monday_saturday.end)}\n\n${t("Sunday")}\n${formatContactTime(contact.working_hours_schedule.sunday.start)} - ${formatContactTime(contact.working_hours_schedule.sunday.end)}` : contact.working_hours || t("Contact information unavailable") },

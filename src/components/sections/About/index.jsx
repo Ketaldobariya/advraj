@@ -1,106 +1,87 @@
-import "./About.scss";
+import { useEffect, useState } from "react";
+import { Mail, MapPin, Phone, Scale } from "lucide-react";
 import AboutImage from "../../../assets/images/about.png";
 import { useLanguage } from "../../../lib/language";
+import { getContactInformation } from "../../../services/supabase/contactInfo";
+import "./About.scss";
+
 const About = () => {
-    const { t } = useLanguage();
-    return (
-        <section className="about-section" id="about">
-            <div className="about-container">
+  const { t } = useLanguage();
+  const [contact, setContact] = useState({ phone: "", email: "", address: "", map_url: "" });
 
-                {/* Image */}
-                <div className="about-image-wrapper">
-                    <div className="about-image">
-                        <img
-                            src={AboutImage}
-                            alt={t("Professional Tax and Compliance Consultant")}
-                        />
-                    </div>
+  useEffect(() => {
+    let mounted = true;
 
-                    <div className="experience-badge">
-                        <span className="-number">10+</span>
-                        <span className="experience-text">
-                            {t("Years of")}
-                            <br />
-                            {t("Experience")}
-                        </span>
-                    </div>
-                </div>
+    getContactInformation().then(({ data, error }) => {
+      if (error) {
+        console.error("Failed to load About contact information:", error);
+        return;
+      }
 
-                {/* Content */}
-                <div className="about-content">
+      if (mounted && data) setContact(data);
+    });
 
-                    <span className="section-label">{t("ABOUT ME")}</span>
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
-                    <h2>
-                        {t("Professional Guidance for")}
-                        <span> {t("Tax & Compliance Matters")}</span>
-                    </h2>
+  const phoneDigits = contact.phone.replace(/\D/g, "");
+  const companyPhone = phoneDigits.length === 10
+    ? `+91 ${phoneDigits.slice(0, 5)} ${phoneDigits.slice(5)}`
+    : contact.phone;
+  const addressHref = contact.map_url
+    || (contact.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}` : "");
+  const details = [
+    { icon: Scale, label: t("Tax Advocate"), value: t("Income Tax, GST & Compliance") },
+    ...(contact.address ? [{ icon: MapPin, label: t("Location"), value: contact.address, href: addressHref }] : []),
+    ...(contact.phone ? [{ icon: Phone, label: t("Company:"), value: companyPhone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` }] : []),
+    ...(contact.email ? [{ icon: Mail, label: t("Email"), value: contact.email, href: `mailto:${contact.email}` }] : []),
+  ];
 
-                    <p className="about-intro">
-                        {t("We provide professional assistance in Income Tax, GST, business documentation, and regulatory compliance, helping individuals and businesses manage their financial and compliance requirements with confidence.")}
-                    </p>
+  return (
+    <section className="about-section" id="about">
+      <div className="about-container">
+        <div className="about-image-wrapper">
+          <div className="about-image">
+            <img
+              src={AboutImage}
+              alt={t("Professional Tax and Compliance Consultant")}
+            />
+          </div>
+        </div>
 
-                    <p>
-                        {t("Our approach is focused on accuracy, transparency, and timely service. From tax filing and GST compliance to registrations, documentation, gst litigation & notice and related professional Compliance, every service is handled with professional staff careful attention to detail.")}
-                    </p>
+        <div className="about-content">
+          <span className="section-label">{t("ABOUT ME")}</span>
+          <h2>Adv. Raj Dobariya</h2>
+          <p className="about-intro">
+            {t("Professional assistance for Income Tax, GST, business documentation, registrations, and compliance requirements.")}
+          </p>
 
-                    <div className="about-highlights">
+          <div className="about-details">
+            {details.map(({ icon: Icon, label, value, href }) => (
+              <div className="about-detail" key={label}>
+                <Icon size={18} strokeWidth={2.2} aria-hidden="true" />
+                <span className="about-detail__label">{label}</span>
+                {href ? (
+                  <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>
+                    {value}
+                  </a>
+                ) : (
+                  <span className="about-detail__value">{value}</span>
+                )}
+              </div>
+            ))}
+          </div>
 
-                        <div className="highlight-item">
-                            <span className="highlight-icon">✓</span>
-
-                            <div>
-                                <h3>{t("Income Tax Services")}</h3>
-                                <p>
-                                    {t("ITR filing, tax guidance, and related tax services.")}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="highlight-item">
-                            <span className="highlight-icon">✓</span>
-
-                            <div>
-                                <h3>{t("GST Services")}</h3>
-                                <p>
-                                    {t("GST registration, returns, amendments, and compliance.")}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="highlight-item">
-                            <span className="highlight-icon">✓</span>
-
-                            <div>
-                                <h3>{t("Business Documentation")}</h3>
-                                <p>
-                                    {t("Professional assistance with registrations and documents.")}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="highlight-item">
-                            <span className="highlight-icon">✓</span>
-
-                            <div>
-                                <h3>{t("Trusted Service")}</h3>
-                                <p>
-                                    {t("Clear, reliable, and client-focused professional support.")}
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <a href="#contact" className="about-button">
-                        {t("Discuss Your Requirements")}
-                        <span>→</span>
-                    </a>
-
-                </div>
-            </div>
-        </section>
-    );
+          <a href="#contact" className="about-button">
+            {t("Know More")}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default About;

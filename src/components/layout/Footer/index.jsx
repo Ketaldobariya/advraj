@@ -3,7 +3,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  ShieldUser,
   AtSign,
 } from "lucide-react";
 import Advocate from "../../../assets/images/advocate.png"
@@ -19,7 +18,7 @@ import "./Footer.scss";
 const Footer = () => {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
-  const [contact, setContact] = useState({ phone: "", phone_2: "", email: "", address: "" });
+  const [contact, setContact] = useState({ phone: "", email: "", address: "" });
 
   useEffect(() => {
     let mounted = true;
@@ -133,15 +132,6 @@ const Footer = () => {
                 </a> :
                 <span>{t("Contact information unavailable")}</span>}
             </div>
-
-            {contact.phone_2 &&
-              <div className="footer-contact__item">
-                <ShieldUser size={17} strokeWidth={1.5} />
-                <span className="footer-contact__label">{t("Personal:")}</span>
-                <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>
-                  {formatPhoneNumber(contact.phone_2)}
-                </a>
-              </div>}
 
             <div className="footer-contact__item">
               <Mail size={17} strokeWidth={1.5} />

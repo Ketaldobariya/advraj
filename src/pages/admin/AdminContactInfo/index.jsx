@@ -68,14 +68,14 @@ const AdminContactInfo = () => {
 
   return (
     <>
-      <div className="admin-page-heading"><div><h2>Contact information</h2><p>One source of truth for the public Contact section and Footer.</p></div></div>
+      <div className="admin-page-heading"><div><h2>Contact information</h2><p>One source of truth for the public About, Contact, and Footer sections.</p></div></div>
       {state.error && <p className="admin-error">{state.error}</p>}
       {state.success && <p className="admin-success">{state.success}</p>}
       <div className="admin-card">
         <form className="admin-form" onSubmit={submit} noValidate>
           <div className="admin-form__row">
-            <label>Phone Number 1<input required type="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} /></label>
-            <label>Phone Number 2 <span className="admin-form__hint">(optional)</span><input type="tel" value={form.phone_2} onChange={(event) => setForm({ ...form, phone_2: event.target.value })} /></label>
+            <label>Company phone number<input required type="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} /></label>
+            <label>Additional number <span className="admin-form__hint">(optional; not displayed publicly)</span><input type="tel" value={form.phone_2} onChange={(event) => setForm({ ...form, phone_2: event.target.value })} /></label>
           </div>
           <div className="admin-form__row">
             <label>Public email address<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>

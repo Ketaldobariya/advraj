@@ -18,7 +18,7 @@ const Hero = () => {
         return;
       }
 
-      if (mounted) setWhatsAppPhone(data?.phone || data?.phone_2 || "");
+      if (mounted) setWhatsAppPhone(data?.phone || "");
     });
 
     return () => {
