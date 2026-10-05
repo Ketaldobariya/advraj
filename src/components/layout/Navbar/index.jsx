@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Languages } from "lucide-react";
 import { Link } from "react-router-dom";
 import { navigateToSection, navItems } from "../../../lib/navigation";
 import { serviceDetails } from "../../../data/serviceDetails";
+import { localizeService, useLanguage } from "../../../lib/language";
 import "./Navbar.scss";
 import Advocate from "../../../assets/images/advocate.png"
 const Navbar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
   const [navbarVisible, setNavbarVisible] = useState(true);
+  const { language, setLanguage, t } = useLanguage();
 
   const previousScrollY = useRef(0);
   const pendingNavigation = useRef(null);
@@ -110,11 +112,11 @@ const Navbar = () => {
             onClick={(event) => handleNavigation(event, "#home")}
           >
             <div className="logo-design">
-              <img src={Advocate} alt="logo" className="navbar__logo-mark" />
+              <img src={Advocate} alt={t("logo")} className="navbar__logo-mark" />
             </div>
             <span className="navbar__logo-text">
               <strong>Adv. Raj Dobariya</strong>
-              <small>TAX ADVOCATE</small>
+              <small>{t("TAX ADVOCATE")}</small>
             </span>
           </a>
 
@@ -127,7 +129,7 @@ const Navbar = () => {
                 aria-current={activeHref === item.href ? "page" : undefined}
                 onClick={(event) => handleNavigation(event, item.href)}
               >
-                {item.label}
+                {t(item.label)}
               </a>
             ))}
           </nav>
@@ -142,9 +144,21 @@ const Navbar = () => {
           </a>
 
           <button
+            className="navbar__language"
+            type="button"
+            onClick={() => setLanguage(language === "en" ? "gu" : "en")}
+            aria-pressed={language === "gu"}
+            aria-label={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
+            title={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
+          >
+            <Languages size={17} aria-hidden="true" />
+            <span>{language === "en" ? "ગુજરાતી" : "English"}</span>
+          </button>
+
+          <button
             className="navbar__menu-btn"
             onClick={() => setSidebarOpen(true)}
-            aria-label="Open menu"
+            aria-label={t("Open menu")}
           >
             <Menu size={24} />
           </button>
@@ -160,18 +174,18 @@ const Navbar = () => {
         <div className="sidebar__header">
           <div className="sidebar__brand">
             <div className="logo-design">
-              <img src={Advocate} alt="logo" className="navbar__logo-mark" />
+              <img src={Advocate} alt={t("logo")} className="navbar__logo-mark" />
             </div>
             <div>
               <strong>Adv. Raj Dobariya</strong>
-              <small>TAX ADVOCATE</small>
+              <small>{t("TAX ADVOCATE")}</small>
             </div>
           </div>
 
           <button
             className="sidebar__close"
             onClick={closeSidebar}
-            aria-label="Close menu"
+            aria-label={t("Close menu")}
           >
             <X size={24} />
           </button>
@@ -179,7 +193,7 @@ const Navbar = () => {
 
         <div className="sidebar__line" />
 
-        <nav className="sidebar__nav" aria-label="Services">
+        <nav className="sidebar__nav" aria-label={t("Our services")}>
           {serviceDetails.map((service, index) => (
             <Link
               key={service.slug}
@@ -188,7 +202,7 @@ const Navbar = () => {
               onClick={closeSidebar}
             >
               <span className="sidebar__number">{String(index + 1).padStart(2, "0")}</span>
-              <span>{service.title}</span>
+              <span>{localizeService(service, t).title}</span>
               <ArrowUpRight size={18} />
             </Link>
           ))}

@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import "./OurProcess.scss";
+import { useLanguage } from "../../../lib/language";
 
 const processSteps = [
   {
@@ -39,21 +40,21 @@ const processSteps = [
 ];
 
 const Process = () => {
+  const { t } = useLanguage();
   return (
     <section className="process-section" id="process">
       <div className="process-container">
 
         <div className="process-header">
-          <span className="process-label">OUR PROCESS</span>
+          <span className="process-label">{t("OUR PROCESS")}</span>
 
           <h2>
-            Simple Process.
-            <span>Professional Results.</span>
+            {t("Simple Process.")}
+            <span>{t("Professional Results.")}</span>
           </h2>
 
           <p>
-            We keep the process clear and straightforward, helping you
-            manage your tax and compliance requirements with confidence.
+            {t("We keep the process clear and straightforward, helping you manage your tax and compliance requirements with confidence.")}
           </p>
         </div>
 
@@ -73,9 +74,9 @@ const Process = () => {
                 </div>
 
                 <div className="process-step__content">
-                  <h3>{step.title}</h3>
+                  <h3>{t(step.title)}</h3>
 
-                  <p>{step.description}</p>
+                  <p>{t(step.description)}</p>
                 </div>
 
               </div>

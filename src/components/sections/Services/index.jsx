@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { serviceDetails } from "../../../data/serviceDetails";
+import { localizeService, useLanguage } from "../../../lib/language";
 
 import "./Services.scss";
 
@@ -22,30 +23,30 @@ const serviceIcons = {
 };
 
 const Services = () => {
+  const { t } = useLanguage();
   return (
     <section className="services-section" id="practice-areas">
       <div className="services-container">
 
         <div className="services-heading">
           <div>
-            <span className="section-label">OUR SERVICES</span>
+            <span className="section-label">{t("OUR SERVICES")}</span>
 
             <h2>
-              Professional Support for
-              <span> Your Tax & Business Needs</span>
+              {t("Professional Support for")}
+              <span> {t("Your Tax & Business Needs")}</span>
             </h2>
           </div>
 
           <p>
-            From Income Tax and GST to business registrations and
-            compliance, we provide practical professional assistance
-            tailored to your requirements.
+            {t("From Income Tax and GST to business registrations and compliance, we provide practical professional assistance tailored to your requirements.")}
           </p>
         </div>
 
         <div className="services-grid">
           {serviceDetails.map((service, index) => {
             const Icon = serviceIcons[service.slug];
+            const localizedService = localizeService(service, t);
 
             return (
               <div className="service-card" key={service.slug}>
@@ -61,12 +62,12 @@ const Services = () => {
                 </div>
 
                 <div className="service-card__content">
-                  <h3>{service.title}</h3>
+                  <h3>{localizedService.title}</h3>
 
-                  <p>{service.description}</p>
+                  <p>{localizedService.description}</p>
 
                   <Link to={`/services/${service.slug}`} className="service-card__link">
-                    <span>Learn More</span>
+                    <span>{t("Learn More")}</span>
                     <ArrowUpRight size={17} />
                   </Link>
                 </div>

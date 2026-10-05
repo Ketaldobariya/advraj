@@ -203,6 +203,27 @@
   // MOBILE BUTTON
   // =========================
 
+  &__language {
+    min-height: 40px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(23, 43, 73, 0.18);
+    background: transparent;
+    color: #172b49;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #172b49;
+      color: #fff;
+    }
+  }
+
   &__menu-btn {
     display: none;
 
@@ -243,8 +264,12 @@
 
 @media (max-width: 1000px) {
   .navbar {
+    &__container {
+      gap: 14px;
+    }
+
     &__nav {
-      gap: 18px;
+      gap: 12px;
     }
 
     &__link {
@@ -254,6 +279,12 @@
     &__cta {
       padding: 0 14px;
     }
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .navbar__cta {
+    display: none;
   }
 }
 

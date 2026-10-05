@@ -1,21 +1,24 @@
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { getServiceDetails } from "../../data/serviceDetails";
+import { localizeService, useLanguage } from "../../lib/language";
 import "./ServiceDetail.scss";
 
 export default function ServiceDetail() {
   const { serviceSlug } = useParams();
-  const service = getServiceDetails(serviceSlug);
+  const { t } = useLanguage();
+  const serviceData = getServiceDetails(serviceSlug);
+  const service = serviceData ? localizeService(serviceData, t) : null;
 
   if (!service) {
     return (
       <main className="service-detail service-detail--not-found">
-        <span className="service-detail__eyebrow">SERVICE NOT FOUND</span>
-        <h1>This service page isn’t available.</h1>
-        <p>The link may be incorrect, or this service may have moved.</p>
+        <span className="service-detail__eyebrow">{t("SERVICE NOT FOUND")}</span>
+        <h1>{t("This service page isn’t available.")}</h1>
+        <p>{t("The link may be incorrect, or this service may have moved.")}</p>
         <Link to="/" state={{ scrollTo: "practice-areas" }} className="service-detail__back">
           <ArrowLeft size={17} />
-          <span>Back to Services</span>
+          <span>{t("Back to Services")}</span>
         </Link>
       </main>
     );
@@ -26,11 +29,11 @@ export default function ServiceDetail() {
       <div className="service-detail__container">
         <Link to="/" state={{ scrollTo: "practice-areas" }} className="service-detail__back">
           <ArrowLeft size={17} />
-          <span>Back to Services</span>
+          <span>{t("Back to Services")}</span>
         </Link>
 
         <header className="service-detail__hero">
-          <span className="service-detail__eyebrow">OUR SERVICES</span>
+          <span className="service-detail__eyebrow">{t("OUR SERVICES")}</span>
           <h1>{service.title}</h1>
           <p>{service.description}</p>
         </header>
@@ -57,14 +60,14 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        <section className="service-detail__cta" aria-label="Contact us about this service">
+        <section className="service-detail__cta" aria-label={t("Contact us about this service")}>
           <div>
-            <span className="service-detail__eyebrow">PERSONALIZED ASSISTANCE</span>
-            <h2>Need Help With This Service?</h2>
-            <p>Share what you need, and we’ll help you understand the next steps.</p>
+            <span className="service-detail__eyebrow">{t("PERSONALIZED ASSISTANCE")}</span>
+            <h2>{t("Need Help With This Service?")}</h2>
+            <p>{t("Share what you need, and we’ll help you understand the next steps.")}</p>
           </div>
           <Link to="/" state={{ scrollTo: "contact" }} className="service-detail__contact-button">
-            <span>Contact Us</span>
+            <span>{t("Contact Us")}</span>
             <ArrowUpRight size={18} />
           </Link>
         </section>

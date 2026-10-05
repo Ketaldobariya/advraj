@@ -1,6 +1,8 @@
 import "./About.scss";
 import AboutImage from "../../../assets/images/about.png";
+import { useLanguage } from "../../../lib/language";
 const About = () => {
+    const { t } = useLanguage();
     return (
         <section className="about-section" id="about">
             <div className="about-container">
@@ -10,16 +12,16 @@ const About = () => {
                     <div className="about-image">
                         <img
                             src={AboutImage}
-                            alt="Professional Tax and Compliance Consultant"
+                            alt={t("Professional Tax and Compliance Consultant")}
                         />
                     </div>
 
                     <div className="experience-badge">
                         <span className="-number">10+</span>
                         <span className="experience-text">
-                            Years of
+                            {t("Years of")}
                             <br />
-                            Experience
+                            {t("Experience")}
                         </span>
                     </div>
                 </div>
@@ -27,25 +29,19 @@ const About = () => {
                 {/* Content */}
                 <div className="about-content">
 
-                    <span className="section-label">ABOUT ME</span>
+                    <span className="section-label">{t("ABOUT ME")}</span>
 
                     <h2>
-                        Professional Guidance for
-                        <span> Tax & Compliance Matters</span>
+                        {t("Professional Guidance for")}
+                        <span> {t("Tax & Compliance Matters")}</span>
                     </h2>
 
                     <p className="about-intro">
-                        We provide professional assistance in Income Tax, GST,
-                        business documentation, and regulatory compliance, helping
-                        individuals and businesses manage their financial and
-                        compliance requirements with confidence.
+                        {t("We provide professional assistance in Income Tax, GST, business documentation, and regulatory compliance, helping individuals and businesses manage their financial and compliance requirements with confidence.")}
                     </p>
 
                     <p>
-                        Our approach is focused on accuracy, transparency, and timely
-                        service. From tax filing and GST compliance to registrations,
-                        documentation, gst litigation & notice and related professional Compliance, every
-                        service is handled with professional staff careful attention to detail.
+                        {t("Our approach is focused on accuracy, transparency, and timely service. From tax filing and GST compliance to registrations, documentation, gst litigation & notice and related professional Compliance, every service is handled with professional staff careful attention to detail.")}
                     </p>
 
                     <div className="about-highlights">
@@ -54,9 +50,9 @@ const About = () => {
                             <span className="highlight-icon">✓</span>
 
                             <div>
-                                <h3>Income Tax Services</h3>
+                                <h3>{t("Income Tax Services")}</h3>
                                 <p>
-                                    ITR filing, tax guidance, and related tax services.
+                                    {t("ITR filing, tax guidance, and related tax services.")}
                                 </p>
                             </div>
                         </div>
@@ -65,9 +61,9 @@ const About = () => {
                             <span className="highlight-icon">✓</span>
 
                             <div>
-                                <h3>GST Services</h3>
+                                <h3>{t("GST Services")}</h3>
                                 <p>
-                                    GST registration, returns, amendments, and compliance.
+                                    {t("GST registration, returns, amendments, and compliance.")}
                                 </p>
                             </div>
                         </div>
@@ -76,9 +72,9 @@ const About = () => {
                             <span className="highlight-icon">✓</span>
 
                             <div>
-                                <h3>Business Documentation</h3>
+                                <h3>{t("Business Documentation")}</h3>
                                 <p>
-                                    Professional assistance with registrations and documents.
+                                    {t("Professional assistance with registrations and documents.")}
                                 </p>
                             </div>
                         </div>
@@ -87,9 +83,9 @@ const About = () => {
                             <span className="highlight-icon">✓</span>
 
                             <div>
-                                <h3>Trusted Service</h3>
+                                <h3>{t("Trusted Service")}</h3>
                                 <p>
-                                    Clear, reliable, and client-focused professional support.
+                                    {t("Clear, reliable, and client-focused professional support.")}
                                 </p>
                             </div>
                         </div>
@@ -97,7 +93,7 @@ const About = () => {
                     </div>
 
                     <a href="#contact" className="about-button">
-                        Discuss Your Requirements
+                        {t("Discuss Your Requirements")}
                         <span>→</span>
                     </a>
 

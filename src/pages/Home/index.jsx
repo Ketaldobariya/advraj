@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import About from "../../components/sections/About";
 import Contact from "../../components/sections/Contact";
+import FAQ from "../../components/sections/FAQ";
 import Hero from "../../components/sections/Herosection";
 import Process from "../../components/sections/OurProcess";
 import Services from "../../components/sections/Services";
@@ -29,6 +30,7 @@ export default function HomePage() {
             <WhyChooseUs/>
             <Process/>
             <Contact/>
+            <FAQ />
         </div>
     )
 }

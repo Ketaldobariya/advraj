@@ -3,10 +3,10 @@ import {
   Clock3,
   ShieldCheck,
   UserRoundCheck,
-  ArrowUpRight,
 } from "lucide-react";
 
 import "./WhyChooseUs.scss";
+import { useLanguage } from "../../../lib/language";
 
 const benefits = [
   {
@@ -40,24 +40,23 @@ const benefits = [
 ];
 
 const WhyChooseUs = () => {
+  const { t } = useLanguage();
   return (
     <section className="why-section" id="experience">
       <div className="why-container">
 
         <div className="why-header">
           <div>
-            <span className="why-label">WHY CHOOSE US</span>
+            <span className="why-label">{t("Why Choose Us")}</span>
 
             <h2>
-              Reliable Guidance.
-              <span>Professional Support.</span>
+              {t("Reliable Guidance.")}
+              <span>{t("Professional Support.")}</span>
             </h2>
           </div>
 
           <p>
-            We focus on providing clear, accurate, and practical
-            professional support for your tax, GST, documentation,
-            and compliance requirements.
+            {t("We focus on providing clear, accurate, and practical professional support for your tax, GST, documentation, and compliance requirements.")}
           </p>
         </div>
 
@@ -76,9 +75,9 @@ const WhyChooseUs = () => {
                 </div>
 
                 <div className="why-card__content">
-                  <h3>{benefit.title}</h3>
+                  <h3>{t(benefit.title)}</h3>
 
-                  <p>{benefit.description}</p>
+                  <p>{t(benefit.description)}</p>
 
                   {/* <a href="#contact">
                     Get Professional Assistance

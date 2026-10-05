@@ -12,10 +12,12 @@ import { Link } from "react-router-dom";
 import { navigateToSection, navItems } from "../../../lib/navigation";
 import { getContactInformation } from "../../../services/supabase/contactInfo";
 import { serviceDetails } from "../../../data/serviceDetails";
+import { localizeService, useLanguage } from "../../../lib/language";
 
 import "./Footer.scss";
 
 const Footer = () => {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
   const [contact, setContact] = useState({ phone: "", phone_2: "", email: "", address: "" });
 
@@ -58,18 +60,17 @@ const Footer = () => {
               onClick={(event) => handleNavigation(event, "#home")}
             >
               <div className="logo-design">
-                <img src={Advocate} alt="logo" className="navbar__logo-mark" />
+                <img src={Advocate} alt={t("logo")} className="navbar__logo-mark" />
               </div>
 
               <span className="footer-logo__text">
                 <strong>Adv Raj Dobariya</strong>
-                <small>TAX ADVOCATE</small>
+                <small>{t("TAX ADVOCATE")}</small>
               </span>
             </a>
 
             <p>
-              Professional assistance for Income Tax, GST, business
-              documentation, registrations, and compliance requirements.
+              {t("Professional assistance for Income Tax, GST, business documentation, registrations, and compliance requirements.")}
             </p>
 
             <a
@@ -77,7 +78,7 @@ const Footer = () => {
               className="footer-cta"
               onClick={(event) => handleNavigation(event, "#contact")}
             >
-              Book a Consultation
+              {t("Book a Consultation")}
               <ArrowUpRight size={16} />
             </a>
 
@@ -86,7 +87,7 @@ const Footer = () => {
           {/* Quick Links */}
           <div className="footer-column">
 
-            <h3>Quick Links</h3>
+            <h3>{t("Quick Links")}</h3>
 
             <nav>
               {navItems.map((item) => (
@@ -95,7 +96,7 @@ const Footer = () => {
                   href={item.href}
                   onClick={(event) => handleNavigation(event, item.href)}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </a>
               ))}
             </nav>
@@ -105,12 +106,12 @@ const Footer = () => {
           {/* Services */}
           <div className="footer-column">
 
-            <h3>Services</h3>
+            <h3>{t("Services")}</h3>
 
             <nav>
               {serviceDetails.map((service) => (
                 <Link key={service.slug} to={`/services/${service.slug}`}>
-                  {service.title}
+                  {localizeService(service, t).title}
                 </Link>
               ))}
             </nav>
@@ -120,23 +121,23 @@ const Footer = () => {
           {/* Contact */}
           <div className="footer-column footer-contact">
 
-            <h3>Contact</h3>
+            <h3>{t("Contact")}</h3>
 
             <div className="footer-contact__item">
               <Phone size={17} strokeWidth={1.5} />
-              <span className="footer-contact__label">Company:</span>
+              <span className="footer-contact__label">{t("Company:")}</span>
               {contact.phone ?
 
                 <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
                   {formatPhoneNumber(contact.phone)}
                 </a> :
-                <span>Contact information unavailable</span>}
+                <span>{t("Contact information unavailable")}</span>}
             </div>
 
             {contact.phone_2 &&
               <div className="footer-contact__item">
                 <ShieldUser size={17} strokeWidth={1.5} />
-                <span className="footer-contact__label">Personal:</span>
+                <span className="footer-contact__label">{t("Personal:")}</span>
                 <a href={`tel:${contact.phone_2.replace(/[^\d+]/g, "")}`}>
                   {formatPhoneNumber(contact.phone_2)}
                 </a>
@@ -145,18 +146,18 @@ const Footer = () => {
             <div className="footer-contact__item">
               <Mail size={17} strokeWidth={1.5} />
 
-              {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span>Contact information unavailable</span>}
+              {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span>{t("Contact information unavailable")}</span>}
             </div>
 
             <div className="footer-contact__item">
               <MapPin size={17} strokeWidth={1.5} />
 
-              {contact.address ? <a href={contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`} target="_blank" rel="noreferrer">{contact.address}</a> : <span>Contact information unavailable</span>}
+              {contact.address ? <a href={contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`} target="_blank" rel="noreferrer">{contact.address}</a> : <span>{t("Contact information unavailable")}</span>}
             </div>
             <div className="footer-contact__item">
               <AtSign size={17} strokeWidth={1.5}  />
               <a href="https://www.instagram.com/taxationwithub/" target="_blank" rel="noreferrer">
-                Follow On Instagram
+                {t("Follow On Instagram")}
               </a>
             </div>
 
@@ -168,7 +169,7 @@ const Footer = () => {
         <div className="footer-bottom">
 
           <p>
-            © {currentYear} Adv Raj Dobariya. All Rights Reserved.
+            © {currentYear} Adv Raj Dobariya. {t("All Rights Reserved.")}
           </p>
 
         </div>

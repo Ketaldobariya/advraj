@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Phone, Mail, MapPin, Clock3, ArrowUpRight } from "lucide-react";
 import { createInquiry } from "../../../services/supabase/inquiries";
 import { formatContactTime, getContactInformation } from "../../../services/supabase/contactInfo";
+import { useLanguage } from "../../../lib/language";
 import "./Contact.scss";
 
 const emptyContact = { phone: "", phone_2: "", email: "", address: "", working_hours: "", working_hours_schedule: null, map_url: "" };
@@ -17,6 +18,7 @@ const serviceLabels = {
 };
 
 const Contact = () => {
+  const { t } = useLanguage();
   const [contact, setContact] = useState(emptyContact);
   const [form, setForm] = useState({ name: "", phone: "", email: "", service: "", message: "" });
   const [state, setState] = useState({ loading: true, sending: false, error: "", success: "" });
@@ -30,9 +32,9 @@ const Contact = () => {
   const updateField = (event) => setForm({ ...form, [event.target.name]: event.target.value });
 
   const validate = () => {
-    if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.service || !form.message.trim()) return "Please complete all required fields.";
-    if (!/^\+?[\d\s().-]{7,20}$/.test(form.phone)) return "Please enter a valid phone number.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return "Please enter a valid email address.";
+    if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.service || !form.message.trim()) return t("Please complete all required fields.");
+    if (!/^\+?[\d\s().-]{7,20}$/.test(form.phone)) return t("Please enter a valid phone number.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return t("Please enter a valid email address.");
     return "";
   };
 
@@ -42,24 +44,24 @@ const Contact = () => {
     if (validationError) return setState({ loading: false, sending: false, error: validationError, success: "" });
     setState({ loading: false, sending: true, error: "", success: "" });
     const { error, notificationError } = await createInquiry({ ...form, service: serviceLabels[form.service] || form.service });
-    if (error) setState({ loading: false, sending: false, error: error.message, success: "" });
+    if (error) setState({ loading: false, sending: false, error: t("Your inquiry could not be submitted. Please try again."), success: "" });
     else {
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
       setState({
         loading: false,
         sending: false,
-        error: notificationError ? `Your inquiry was saved, but the notification email was not sent. ${notificationError.message}` : "",
-        success: "Thank you. Your inquiry has been submitted successfully. We will get back to you shortly.",
+        error: notificationError ? t("Your inquiry was saved, but the notification email was not sent.") : "",
+        success: t("Thank you. Your inquiry has been submitted successfully. We will get back to you shortly."),
       });
     }
   };
 
   const contactDetails = [
-    { icon: Phone, label: "Company number", value: contact.phone ? `+91 ${contact.phone}` :  "Contact information unavailable", href: contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : "" },
+    { icon: Phone, label: "Company number", value: contact.phone ? `+91 ${contact.phone}` : t("Contact information unavailable"), href: contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : "" },
     ...(contact.phone_2 ? [{ icon: Phone, label: "Personal number", value: `+91 ${contact.phone_2}`, href: `tel:${contact.phone_2.replace(/[^\d+]/g, "")}` }] : []),
-    { icon: Mail, label: "Email Us", value: contact.email || "Contact information unavailable", href: contact.email ? `mailto:${contact.email}` : "" },
-    { icon: MapPin, label: "Visit Us", value: contact.address || "Contact information unavailable", href: contact.address ? (contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`) : "" },
-    { icon: Clock3, label: "Working Hours", value: contact.working_hours_schedule?.monday_saturday?.start ? `Monday - Saturday\n${formatContactTime(contact.working_hours_schedule.monday_saturday.start)} - ${formatContactTime(contact.working_hours_schedule.monday_saturday.end)}\n\nSunday\n${formatContactTime(contact.working_hours_schedule.sunday.start)} - ${formatContactTime(contact.working_hours_schedule.sunday.end)}` : contact.working_hours || "Contact information unavailable" },
+    { icon: Mail, label: "Email Us", value: contact.email || t("Contact information unavailable"), href: contact.email ? `mailto:${contact.email}` : "" },
+    { icon: MapPin, label: "Visit Us", value: contact.address || t("Contact information unavailable"), href: contact.address ? (contact.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`) : "" },
+    { icon: Clock3, label: "Working Hours", value: contact.working_hours_schedule?.monday_saturday?.start ? `${t("Monday - Saturday")}\n${formatContactTime(contact.working_hours_schedule.monday_saturday.start)} - ${formatContactTime(contact.working_hours_schedule.monday_saturday.end)}\n\n${t("Sunday")}\n${formatContactTime(contact.working_hours_schedule.sunday.start)} - ${formatContactTime(contact.working_hours_schedule.sunday.end)}` : contact.working_hours || t("Contact information unavailable") },
   ];
 
   return (
@@ -68,17 +70,15 @@ const Contact = () => {
 
         {/* Header */}
         <div className="contact-header">
-          <span className="contact-label">GET IN TOUCH</span>
+          <span className="contact-label">{t("GET IN TOUCH")}</span>
 
           <h2>
-            Let’s Discuss Your
-            <span>Tax & Compliance Needs.</span>
+            {t("Let’s Discuss Your")}
+            <span>{t("Tax & Compliance Needs.")}</span>
           </h2>
 
           <p>
-            Have a question about Income Tax, GST, business registration,
-            documentation, or compliance? Get in touch for professional
-            guidance.
+            {t("Have a question about Income Tax, GST, business registration, documentation, or compliance? Get in touch for professional guidance.")}
           </p>
         </div>
 
@@ -88,17 +88,16 @@ const Contact = () => {
           <div className="contact-info">
 
             <div className="contact-info__intro">
-              <span>CONTACT INFORMATION</span>
+              <span>{t("CONTACT INFORMATION")}</span>
 
               <h3>
-                Professional guidance
+                {t("Professional guidance")}
                 <br />
-                starts with a conversation.
+                {t("starts with a conversation.")}
               </h3>
 
               <p>
-                Share your requirements with us and we will help you
-                understand the next steps clearly.
+                {t("Share your requirements with us and we will help you understand the next steps clearly.")}
               </p>
             </div>
 
@@ -132,20 +131,20 @@ const Contact = () => {
           <div className="contact-form-wrapper" id="contact">
 
             <div className="contact-form-header">
-              <span>MAKE AN INQUIRY</span>
-              <h3>Tell us how we can help.</h3>
+              <span>{t("MAKE AN INQUIRY")}</span>
+              <h3>{t("Tell us how we can help.")}</h3>
             </div>
 
             <form className="contact-form" onSubmit={submit} noValidate>
 
               <div className="contact-form__row">
                 <div className="contact-form__group">
-                  <label htmlFor="name">Full Name</label>
+                  <label htmlFor="name">{t("Full Name")}</label>
                   <input
                     type="text"
                     id="name"
                     name="name"
-                    placeholder="Enter your name"
+                    placeholder={t("Enter your name")}
                     value={form.name}
                     onChange={updateField}
                     required
@@ -153,12 +152,12 @@ const Contact = () => {
                 </div>
 
                 <div className="contact-form__group">
-                  <label htmlFor="phone">Phone Number</label>
+                  <label htmlFor="phone">{t("Phone Number")}</label>
                   <input
                     type="tel"
                     id="phone"
                     name="phone"
-                    placeholder="Enter your phone number"
+                    placeholder={t("Enter your phone number")}
                     value={form.phone}
                     onChange={updateField}
                     required
@@ -167,7 +166,7 @@ const Contact = () => {
               </div>
 
               <div className="contact-form__group">
-                <label htmlFor="email">Email Address</label>
+                <label htmlFor="email">{t("Email Address")}</label>
                 <input
                   type="email"
                   id="email"
@@ -180,34 +179,34 @@ const Contact = () => {
               </div>
 
               <div className="contact-form__group">
-                <label htmlFor="service">Service Required</label>
+                <label htmlFor="service">{t("Service Required")}</label>
 
                 <select id="service" name="service" value={form.service} onChange={updateField} required>
-                  <option value="">Select a service</option>
-                  <option value="income-tax">Income Tax</option>
-                  <option value="gst">GST Services</option>
-                  <option value="tax-planning">Tax Planning & Advisory</option>
+                  <option value="">{t("Select a service")}</option>
+                  <option value="income-tax">{t("Income Tax")}</option>
+                  <option value="gst">{t("GST Services")}</option>
+                  <option value="tax-planning">{t("Tax Planning & Advisory")}</option>
                   <option value="business-registration">
-                    Business Registration
+                    {t("Business Registration")}
                   </option>
                   <option value="compliance">
-                    Compliance & Returns
+                    {t("Compliance & Returns")}
                   </option>
                   <option value="revenue">
-                    Revenue Services
+                    {t("Revenue Services")}
                   </option>
-                  <option value="other">Other Requirement</option>
+                  <option value="other">{t("Other Requirement")}</option>
                 </select>
               </div>
 
               <div className="contact-form__group">
-                <label htmlFor="message">Your Requirement</label>
+                <label htmlFor="message">{t("Your Requirement")}</label>
 
                 <textarea
                   id="message"
                   name="message"
                   rows="5"
-                  placeholder="Briefly describe your requirement..."
+                  placeholder={t("Briefly describe your requirement...")}
                   value={form.message}
                   onChange={updateField}
                   required
@@ -218,7 +217,7 @@ const Contact = () => {
               {state.success && <p className="contact-form__message contact-form__message--success">{state.success}</p>}
 
               <button type="submit" className="contact-form__button" disabled={state.sending}>
-                <span>{state.sending ? "Sending..." : "Send Inquiry"}</span>
+                <span>{state.sending ? t("Sending...") : t("Send Inquiry")}</span>
                 <ArrowUpRight size={18} />
               </button>
 

@@ -11,6 +11,7 @@ import AdminInquiries from "./pages/admin/AdminInquiries";
 import AdminContactInfo from "./pages/admin/AdminContactInfo";
 import AdminSettings from "./pages/admin/AdminSettings";
 import ServiceDetail from "./pages/ServiceDetail";
+import { LanguageProvider } from "./lib/language";
 
 function ScrollToTop() {
   const location = useLocation();
@@ -42,7 +43,7 @@ function App() {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Route>
-        <Route element={<div className="app"><Navbar /><Outlet /><Footer /></div>}>
+        <Route element={<LanguageProvider><div className="app"><Navbar /><Outlet /><Footer /></div></LanguageProvider>}>
           <Route path="/" element={<HomePage />} />
           <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
         </Route>

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { getContactInformation } from "../../../services/supabase/contactInfo";
+import { useLanguage } from "../../../lib/language";
 import "./herosection.scss";
 import HeroImage from "../../../assets/images/hero.png";
 
 const Hero = () => {
+  const { t } = useLanguage();
   const [whatsAppPhone, setWhatsAppPhone] = useState("");
 
   useEffect(() => {
@@ -40,24 +42,23 @@ const Hero = () => {
 
           <div className="hero__eyebrow">
             <span className="hero__eyebrow-line"></span>
-            <span>TAX CLARITY. PROFESSIONAL GUIDANCE.</span>
+            <span>{t("TAX CLARITY. PROFESSIONAL GUIDANCE.")}</span>
           </div>
 
           <h1 className="heroName">
             Adv. Raj Dobariya
-            <span>Tax Advocate</span>
+            <span>{t("Tax Advocate")}</span>
           </h1>
 
           <p className="hero__services">
-            <span>Income Tax</span>
+            <span>{t("Income Tax")}</span>
             <span>GST</span>
             <span>TDS</span>
-            <span>Compliance</span>
+            <span>{t("Compliance")}</span>
           </p>
 
           <p className="hero__description">
-            Practical tax and compliance solutions for individuals and
-            businesses.
+            {t("Practical tax and compliance solutions for individuals and businesses.")}
           </p>
 
           <div className="hero__actions">
@@ -68,11 +69,11 @@ const Hero = () => {
               rel={whatsAppNumber ? "noopener noreferrer" : undefined}
             >
               <MessageCircle size={17} />
-              <span>{whatsAppNumber ? "WhatsApp Me" : "Contact Me"}</span>
+              <span>{t(whatsAppNumber ? "WhatsApp Me" : "Contact Me")}</span>
             </a>
 
             <a href="#contact" className="hero__secondary-btn">
-              Book Consultation
+              {t("Book Consultation")}
               <ArrowRight size={17} />
             </a>
           </div>
@@ -85,15 +86,15 @@ const Hero = () => {
           <div className="hero__image-wrapper">
             <img
               src={HeroImage}
-              alt="Professional Tax and Compliance Consultant"
+              alt={t("Professional Tax and Compliance Consultant")}
               className="hero__image"
             />
 
             <div className="hero__image-frame"></div>
 
             <div className="hero__badge">
-              <span>TAX &</span>
-              <strong>COMPLIANCE</strong>
+              <span>{t("TAX &")}</span>
+              <strong>{t("Compliance").toUpperCase()}</strong>
             </div>
           </div>
 
@@ -106,7 +107,7 @@ const Hero = () => {
 
       {/* Bottom Scroll Indicator */}
       <div className="hero__scroll">
-        <span>SCROLL TO EXPLORE</span>
+        <span>{t("SCROLL TO EXPLORE")}</span>
         <div className="hero__scroll-line"></div>
       </div>
     </section>
