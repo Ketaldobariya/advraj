@@ -75,7 +75,7 @@ const AdminContactInfo = () => {
         <form className="admin-form" onSubmit={submit} noValidate>
           <div className="admin-form__row">
             <label>Company phone number<input required type="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} /></label>
-            <label>Additional number <span className="admin-form__hint">(optional; not displayed publicly)</span><input type="tel" value={form.phone_2} onChange={(event) => setForm({ ...form, phone_2: event.target.value })} /></label>
+            <label>Personal phone number <span className="admin-form__hint">(optional; displayed in the footer)</span><input type="tel" value={form.phone_2} onChange={(event) => setForm({ ...form, phone_2: event.target.value })} /></label>
           </div>
           <div className="admin-form__row">
             <label>Public email address<input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>

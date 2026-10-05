@@ -85,6 +85,7 @@ const gujarati = {
   "Share your requirements with us and we will help you understand the next steps clearly.": "તમારી જરૂરિયાતો જણાવો; અમે તમને આગળનાં પગલાં સ્પષ્ટ રીતે સમજવામાં મદદ કરીશું.",
   "Company number": "કંપનીનો ફોન",
   "Company:": "કંપની:",
+  "Personal:": "વ્યક્તિગત:",
   "Location": "સ્થળ",
   "Email": "ઇમેઇલ",
   "Know More": "વધુ જાણો",
