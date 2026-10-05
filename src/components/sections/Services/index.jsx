@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ReceiptText,
@@ -24,6 +25,34 @@ const serviceIcons = {
 
 const Services = () => {
   const { t } = useLanguage();
+  const servicesGridRef = useRef(null);
+
+  useEffect(() => {
+    const grid = servicesGridRef.current;
+    if (!grid) return undefined;
+
+    const scrollServices = () => {
+      if (window.innerWidth > 600) return;
+
+      const maxScrollLeft = grid.scrollWidth - grid.clientWidth;
+      if (maxScrollLeft <= 0) return;
+
+      const currentScrollLeft = grid.scrollLeft;
+      if (currentScrollLeft >= maxScrollLeft - 1) {
+        grid.scrollTo({ left: 0, behavior: "smooth" });
+        return;
+      }
+
+      const firstCard = grid.querySelector(".service-card");
+      const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 220;
+      const gap = parseFloat(getComputedStyle(grid).gap || "12");
+      grid.scrollBy({ left: cardWidth + gap, behavior: "smooth" });
+    };
+
+    const intervalId = window.setInterval(scrollServices, 2600);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <section className="services-section" id="practice-areas">
       <div className="services-container">
@@ -43,7 +72,7 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="services-grid">
+        <div className="services-grid" ref={servicesGridRef}>
           {serviceDetails.map((service, index) => {
             const Icon = serviceIcons[service.slug];
             const localizedService = localizeService(service, t);

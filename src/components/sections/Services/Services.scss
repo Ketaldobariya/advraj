@@ -56,6 +56,11 @@
   grid-template-columns: repeat(6, minmax(150px, 1fr));
   gap: 12px;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.services-grid::-webkit-scrollbar {
+  display: none;
 }
 
 /* CARD */
@@ -182,8 +187,18 @@
     padding-inline: 20px;
   }
 
+  .services-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
   .service-card {
+    flex: 0 0 82%;
     min-height: 210px;
     padding: 18px;
+    scroll-snap-align: start;
   }
 }
