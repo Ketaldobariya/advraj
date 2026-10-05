@@ -39,7 +39,7 @@ const gujarati = {
   "Experience": "અનુભવ",
   "Income Tax Services": "આવકવેરા સેવાઓ",
   "ITR filing, tax guidance, and related tax services.": "ITR ફાઇલિંગ, કર માર્ગદર્શન અને સંબંધિત સેવાઓ.",
-  "Professional assistance for Income Tax, GST, business documentation, registrations, and compliance requirements.": "આવકવેરા, GST, વ્યવસાયના દસ્તાવેજો, નોંધણી અને નિયમપાલન માટે વ્યાવસાયિક સહાય.",
+  "Adv. Raj H. Dobariya provides professional assistance in Income Tax, GST, tax planning and regulatory compliance, helping individuals and businesses understand and manage their tax responsibilities with clarity.": "Adv. રાજ હ. દોબારીયા આવકવેરા, GST, કર વર્યુયોજન અને નિયમનકારી પાલન માટે વ્યાવસાયિક સહાય આપે છે, જે વ્યક્તિઓ અને વ્યવસાયો તેમની કરજવાબદારીઓને સ્પષ્ટતા સાથે સમજવામાં અને સંભાળવામાં મદદ કરે છે.",
   "GST Services": "GST સેવાઓ",
   "GST registration, returns, amendments, and compliance.": "GST નોંધણી, રિટર્ન, સુધારા અને નિયમપાલન.",
   "Business Documentation": "વ્યવસાયના દસ્તાવેજો",

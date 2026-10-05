@@ -55,7 +55,7 @@ const About = () => {
           <span className="section-label">{t("ABOUT ME")}</span>
           <h2>Adv. Raj Dobariya</h2>
           <p className="about-intro">
-            {t("Professional assistance for Income Tax, GST, business documentation, registrations, and compliance requirements.")}
+            {t("Adv. Raj H. Dobariya provides professional assistance in Income Tax, GST, tax planning and regulatory compliance, helping individuals and businesses understand and manage their tax responsibilities with clarity.")}
           </p>
 
           <div className="about-details">
