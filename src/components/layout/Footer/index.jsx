@@ -69,7 +69,7 @@ const Footer = () => {
             </a>
 
             <p>
-              {t("Adv. Raj H. Dobariya provides professional assistance in Income Tax, GST, tax planning and regulatory compliance, helping individuals and businesses understand and manage their tax responsibilities with clarity.")}
+              {t("Adv. Raj Dobariya provides professional assistance in Income Tax, GST, tax planning and regulatory compliance, helping individuals and businesses understand and manage their tax responsibilities with clarity.")}
             </p>
 
             <a
