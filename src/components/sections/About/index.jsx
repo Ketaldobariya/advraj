@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Mail, MapPin, Phone, Scale } from "lucide-react";
-import AboutImage from "../../../assets/images/about2.png";
+import AboutImage from "../../../assets/images/about.png";
 import { useLanguage } from "../../../lib/language";
 import { getContactInformation } from "../../../services/supabase/contactInfo";
 import "./About.scss";
