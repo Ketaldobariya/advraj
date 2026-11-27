@@ -117,3 +117,15 @@
     font-size: 13px;
   }
 }
+
+@media (max-width: 320px) {
+  .faq-heading h2 {
+    font-size: clamp(28px, 9vw, 34px);
+  }
+}
+
+@media (max-width: 180px) {
+  .faq-heading h2 {
+    font-size: 20px;
+  }
+}

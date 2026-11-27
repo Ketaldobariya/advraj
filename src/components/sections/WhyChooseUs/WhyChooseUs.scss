@@ -227,3 +227,34 @@
     margin-top: 40px;
   }
 }
+
+@media (max-width: 320px) {
+  .why-header h2 {
+    font-size: clamp(28px, 9vw, 34px);
+  }
+}
+
+@media (max-width: 220px) {
+  .why-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .why-card {
+    min-width: 0;
+    padding: 20px 14px;
+  }
+
+  .why-card h3 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 180px) {
+  .why-header h2 {
+    font-size: 20px;
+  }
+
+  .why-card {
+    padding-inline: 10px;
+  }
+}

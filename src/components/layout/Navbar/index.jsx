@@ -102,6 +102,16 @@ const Navbar = () => {
     closeSidebar();
   };
 
+  const toggleLanguage = () => setLanguage(language === "en" ? "gu" : "en");
+
+  const changeLanguageFromSidebar = () => {
+    toggleLanguage();
+    closeSidebar();
+    pendingNavigation.current = "#home";
+    setActiveHref("#home");
+    document.getElementById("home")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
       <header className={`navbar ${navbarVisible ? "" : "navbar--hidden"}`}>
@@ -143,25 +153,27 @@ const Navbar = () => {
             <ArrowUpRight size={17} />
           </a>
 
-          <button
-            className="navbar__language"
-            type="button"
-            onClick={() => setLanguage(language === "en" ? "gu" : "en")}
-            aria-pressed={language === "gu"}
-            aria-label={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
-            title={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
-          >
-            <Languages size={17} aria-hidden="true" />
-            <span>{language === "en" ? "ગુજરાતી" : "English"}</span>
-          </button>
+          <div className="navbar__actions">
+            <button
+              className="navbar__language"
+              type="button"
+              onClick={toggleLanguage}
+              aria-pressed={language === "gu"}
+              aria-label={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
+              title={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
+            >
+              <Languages size={17} aria-hidden="true" />
+              <span>{language === "en" ? "ગુજરાતી" : "English"}</span>
+            </button>
 
-          <button
-            className="navbar__menu-btn"
-            onClick={() => setSidebarOpen(true)}
-            aria-label={t("Open menu")}
-          >
-            <Menu size={24} />
-          </button>
+            <button
+              className="navbar__menu-btn"
+              onClick={() => setSidebarOpen(true)}
+              aria-label={t("Open menu")}
+            >
+              <Menu size={24} />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -188,6 +200,20 @@ const Navbar = () => {
             aria-label={t("Close menu")}
           >
             <X size={24} />
+          </button>
+        </div>
+
+        <div className="sidebar__language-row">
+          <button
+            className="sidebar__language"
+            type="button"
+            onClick={changeLanguageFromSidebar}
+            aria-pressed={language === "gu"}
+            aria-label={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
+            title={t(language === "en" ? "Switch language to Gujarati" : "Switch language to English")}
+          >
+            <Languages size={17} aria-hidden="true" />
+            <span>{language === "en" ? "ગુજરાતી" : "English"}</span>
           </button>
         </div>
 

@@ -122,6 +122,7 @@
 }
 
 .contact-detail__content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -141,6 +142,7 @@
     font-size: 15px;
     line-height: 1.5;
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
   p {
@@ -161,6 +163,7 @@
 ========================= */
 
 .contact-form-wrapper {
+  min-width: 0;
   padding: 45px;
   background: #172b49;
 }
@@ -199,6 +202,7 @@
 }
 
 .contact-form__group {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -214,6 +218,7 @@
   select,
   textarea {
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
     border: 1px solid rgba(255, 255, 255, 0.16);
     outline: none;
@@ -288,7 +293,7 @@
   }
 
   .contact-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
@@ -337,6 +342,45 @@
 
   .contact-form__button {
     width: 100%;
+  }
+}
+
+@media (max-width: 320px) {
+  .contact-header h2 {
+    font-size: clamp(28px, 9vw, 34px);
+  }
+}
+
+@media (max-width: 180px) {
+  .contact-header h2 {
+    font-size: 20px;
+  }
+
+  .contact-info__intro h3 {
+    font-size: 20px;
+  }
+
+  .contact-detail {
+    gap: 10px;
+  }
+
+  .contact-detail__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .contact-detail__content > span {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .contact-detail__content a,
+  .contact-detail__content p {
+    font-size: 13px;
+  }
+
+  .contact-form-wrapper {
+    padding-inline: 14px;
   }
 }
 

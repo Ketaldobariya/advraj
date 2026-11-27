@@ -160,6 +160,7 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    min-width: 0;
     margin-bottom: 18px;
     color: #b18a52;
 
@@ -173,10 +174,12 @@
 
     a,
     span {
+      min-width: 0;
       color: rgba(255, 255, 255, 0.62);
       font-size: 13px;
       line-height: 1.6;
       text-decoration: none;
+      overflow-wrap: anywhere;
     }
 
     a {
@@ -269,5 +272,26 @@
   .footer-bottom__links {
     flex-wrap: wrap;
     gap: 15px;
+  }
+}
+
+@media (max-width: 220px) {
+  .footer-logo {
+    max-width: 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .footer-logo__text {
+    min-width: 0;
+
+    strong {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      display: none;
+    }
   }
 }

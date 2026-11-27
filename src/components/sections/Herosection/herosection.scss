@@ -515,6 +515,27 @@
   }
 }
 
+@media (max-width: 1000px) and (min-width: 769px) {
+  .hero {
+    &__content {
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    &__eyebrow,
+    &__services,
+    &__actions {
+      justify-content: center;
+    }
+
+    &__description {
+      max-width: 620px;
+      margin-inline: auto;
+    }
+  }
+}
+
 // ========================================
 // MOBILE
 // ========================================
@@ -623,6 +644,37 @@
       letter-spacing: 1.7px;
     }
 
-   
+    &__actions {
+      gap: 10px;
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .hero {
+    &__container {
+      width: calc(100% - 16px);
+      padding-inline: 14px;
+    }
+
+    .heroName {
+      font-size: clamp(32px, 11vw, 40px);
+      line-height: 1.15;
+
+      span {
+        font-size: 0.78em;
+      }
+    }
+
+    &__eyebrow {
+      gap: 8px;
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+
+    &__services {
+      row-gap: 4px;
+      font-size: 12px;
+    }
   }
 }
